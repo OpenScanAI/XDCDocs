@@ -167,6 +167,7 @@ nav:
     - Overview: ./smartcontract/index.md
     - Deployment & Verification: ./smartcontract/deployment-verification.md
     - Flattening Contracts: ./smartcontract/flattening-smart-contracts.md
+    - Security Best Practices: ./security/smart-contract-security.md
     - Token Standards:
         - Overview: ./smartcontract/tokens.md
         - XRC20: ./smartcontract/tokens.md#xrc20
