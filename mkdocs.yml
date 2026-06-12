@@ -1,6 +1,6 @@
 # Project information
 site_name: Documentation
-site_url: https://xinfin.org/
+site_url: https://docs.xdc.network
 site_author: XDC Network
 site_description: >-
   Get started with XDC Chain Docs. Explore the documentation for XDC Chain
@@ -76,9 +76,11 @@ nav:
     - XDPoS 2.0: ./xdcchain/xdpos2.md
     - XDC Ecosystem: https://xinfin.org/ecosystem-dapps
     - Developers:
+        - Developer Onboarding: ./xdcchain/developers/onboarding.md
         - Quick Guide: ./xdcchain/developers/quick-guide.md
         - USDC Quickstart: ./xdcchain/developers/usdc-quickstart.md
         - Dev-Tools: https://xinfin.org/quick-tools-guide
+        - JavaScript SDK: ./sdks/javascript.md
         - RPC Endpoints:
             - RPC: ./xdcchain/developers/rpc.md/
             - Mainnet RPC: ./xdcchain/developers/mainnetrpc.md
@@ -163,18 +165,6 @@ nav:
     - WebSocket: ./api/#websocket-endpoints
     - Error Codes: ./api/#error-handling
 
-  - Smart Contracts:
-    - Overview: ./smartcontract/index.md
-    - Deployment & Verification: ./smartcontract/deployment-verification.md
-    - Flattening Contracts: ./smartcontract/flattening-smart-contracts.md
-    - Token Standards:
-        - Overview: ./smartcontract/tokens.md
-        - XRC20: ./smartcontract/tokens.md#xrc20
-        - XRC721: ./smartcontract/tokens.md#xrc721
-        - XRC404: ./smartcontract/tokens.md#xrc404
-    - XDC Stats: ./smartcontract/xdcstats.md
-    - Data & Analytics: ./smartcontract/data-analytics.md
-
   - Announcements:
     - Announcements: ./announce/index.md
     - Upcoming:
@@ -185,32 +175,42 @@ nav:
       - Solidity 0.8.23 Integration on XDC Mainnet: https://www.xdc.dev/anilchinchawale/stay-ahead-xdc-network-prepares-for-evm-0823-integration-on-xdc-mainnet-upgrade-details-inside-5nj 
       
   - Smart Contract Developments:
-    - Smart Contract Overview: 
-      - Smart Contract overview: ./smartcontract/index.md
-      - Deployment & Verification: 
-        - Overview: ./smartcontract/deployment-verification.md
-        - Remix: ./smartcontract/deployment-verification/#using-remix
-        - Hardhat: ./smartcontract/deployment-verification/#using-hardhat 
-        # - Foundry: ./smartcontract/deployment-verification/#using-foudry
-        - Brownie: ./smartcontract/deployment-verification/#using-brownie
-      - Flattening Smart Contracts:
-                  - Overview: ./smartcontract/flattening-smart-contracts.md
-                  - With Remix: ./smartcontract/flattening-smart-contracts/#flattening-smart-contracts-with-remix
-                  - With Truffle: ./smartcontract/flattening-smart-contracts/#flattening-smart-contracts-with-truffle
-                  - With Hardhat: ./smartcontract/flattening-smart-contracts/#flattening-smart-contracts-with-hardhat
-
-    - Token Standards: 
-        - Overview: ./smartcontract/tokens.md
-        - XRC20: ./smartcontract/tokens/#xrc20
-        - XRC721: ./smartcontract/tokens/#xrc721
-        - XRC404: ./smartcontract/tokens/#xrc404
-        - XDC Stats: 
-            - XDC Stats Overview: ./smartcontract/xdcstats.md 
-            - Data and analytics:  
-                    - Overview: ./smartcontract/data-analytics.md
-                    - XDCScan Mainnet: ./smartcontract/data-analytics/#xdcscan-mainnet
-                    - XDCScan Testnet (Apothem): ./smartcontract/data-analytics/#xdcscan-testnet-apothem
-                    - XDCScan Devnet: ./smartcontract/data-analytics/#xdcscan-devnet
+    - Overview: ./smartcontract/index.md
+    - Environment Setup: ./smartcontract/setup.md
+    - Writing Contracts: ./smartcontract/writing.md
+    - Testing: ./smartcontract/testing.md
+    - Deployment:
+      - Overview: ./smartcontract/deploy.md
+      - Remix: ./smartcontract/remix.md
+      - Hardhat: ./smartcontract/hardhat.md
+      - Foundry: ./smartcontract/foundry.md
+    - Verification: ./smartcontract/verify.md
+    - Monitoring: ./smartcontract/monitoring.md
+    - Upgradeability: ./smartcontract/upgradeability.md
+    - Token Standards:
+      - Overview: ./smartcontract/tokens.md
+      - XRC20: ./smartcontract/tokens/#xrc20
+      - XRC721: ./smartcontract/tokens/#xrc721
+      - XRC404: ./smartcontract/tokens/#xrc404
+    - Flattening Smart Contracts:
+      - Overview: ./smartcontract/flattening-smart-contracts.md
+      - With Remix: ./smartcontract/flattening-smart-contracts/#flattening-smart-contracts-with-remix
+      - With Truffle: ./smartcontract/flattening-smart-contracts/#flattening-smart-contracts-with-truffle
+      - With Hardhat: ./smartcontract/flattening-smart-contracts/#flattening-smart-contracts-with-hardhat
+    - XDC Stats:
+      - XDC Stats Overview: ./smartcontract/xdcstats.md
+      - Data and analytics:
+        - Overview: ./smartcontract/data-analytics.md
+        - XDCScan Mainnet: ./smartcontract/data-analytics/#xdcscan-mainnet
+        - XDCScan Testnet (Apothem): ./smartcontract/data-analytics/#xdcscan-testnet-apothem
+        - XDCScan Devnet: ./smartcontract/data-analytics/#xdcscan-devnet
+  - Security:
+    - Overview: ./security/overview.md
+    - Vulnerability Catalog: ./security/vulnerabilities.md
+    - Audit Preparation: ./security/audit-prep.md
+    - Key Management: ./security/key-management.md
+    - Validator Security: ./security/validator-security.md
+    - Security Practices: ./security/security-practices.md
 
   - White Paper: whitepaper.md
     #  - White paper: whitepaper.md       
