@@ -8,9 +8,11 @@ XDC Network provides multiple APIs for developers to interact with the blockchai
 
 | API Type | Use Case | Documentation |
 |----------|----------|---------------|
-| **JSON-RPC** | Standard blockchain queries | [JSON-RPC Reference](json-rpc.md) |
-| **WebSocket** | Real-time subscriptions | [WebSocket API](./#websocket-endpoints) |
+| **JSON-RPC** | Standard blockchain queries | [JSON-RPC Reference](json-rpc.md) — 45+ methods with examples |
+| **WebSocket** | Real-time subscriptions | [WebSocket API](json-rpc.md#websocket-subscriptions-eth_subscribe) |
 | **GraphQL** | Complex queries (via indexers) | Coming Soon |
+
+The JSON-RPC API is fully compatible with Ethereum's JSON-RPC specification. XDC-specific differences are noted where applicable.
 
 ## Quick Start
 
@@ -148,6 +150,8 @@ Common error codes and their meanings:
 | -32603 | Internal error | Server error |
 | -32000 | Server error | Generic server error |
 
+For the complete error reference including all Ethereum-specific errors, example responses, and troubleshooting, see [Error Codes →](json-rpc.md#error-codes).
+
 ## Rate Limiting
 
 Public RPC endpoints have rate limits to ensure fair usage:
@@ -173,8 +177,15 @@ For high-volume applications:
 | Go | go-ethereum | Native support |
 | Rust | ethers-rs | `cargo add ethers` |
 
-## Next Steps
+## 🚀 Next Steps
 
-- [JSON-RPC Reference](json-rpc.md) - Complete method documentation
-- [WebSocket API](./#websocket-endpoints) - Real-time subscriptions
-- [Error Codes](./#error-handling) - Error handling guide
+You're ready to interact with XDC via API. Continue:
+
+1. **[JSON-RPC Reference →](json-rpc.md)** — Complete method documentation with examples (⏱️ 20 min)
+2. **[JavaScript SDK →](../sdks/javascript.md)** — Higher-level library for dApp development (⏱️ 15 min)
+3. **[Smart Contract Monitoring →](../smartcontract/monitoring.md)** — Track events programmatically (⏱️ 20 min)
+
+Or explore:
+- [WebSocket Endpoints →](./#websocket-endpoints) — Real-time event subscriptions
+- [Error Handling →](./#error-handling) — Common errors and fixes
+- [Wallet Configuration →](../xdcchain/developers/wallet-configuration.md) — Connect wallets to your dApp
