@@ -217,8 +217,8 @@ pragma solidity ^0.8.24;
 Three options:
 
 1. **Remix** (browser) — No setup, [open and deploy](https://remix.xinfin.network)
-2. **Hardhat** (JavaScript) — Best for teams, see [Hardhat Guide](../smartcontract/hardhat.md)
-3. **Foundry** (Rust) — Fastest, see [Foundry Guide](../smartcontract/foundry.md)
+2. **Hardhat** (JavaScript) — Best for teams, see [Hardhat Guide](/smartcontract/hardhat)
+3. **Foundry** (Rust) — Fastest, see [Foundry Guide](/smartcontract/foundry)
 
 ### How do I verify my contract on XDCScan?
 
@@ -239,7 +239,7 @@ forge verify-contract 0xADDRESS src/Contract.sol:Contract --chain 51
 Yes. Install via npm or forge:
 ```bash
 npm install @openzeppelin/contracts
-# or
+## or
 forge install OpenZeppelin/openzeppelin-contracts
 ```
 
@@ -258,7 +258,7 @@ Use proxy patterns:
 - **UUPS** (recommended) — Upgrade logic in implementation
 - **Transparent Proxy** — Classic pattern, simpler
 
-See [Upgradeability Guide](../smartcontract/upgradeability.md) for full implementation.
+See [Upgradeability Guide](/smartcontract/upgradeability) for full implementation.
 
 ### Can I call my contract from a frontend?
 
@@ -273,7 +273,7 @@ const contract = new ethers.Contract(address, abi, provider);
 const result = await contract.myFunction();
 ```
 
-See [JavaScript SDK](../sdks/javascript.md) for detailed integration.
+See [JavaScript SDK](/xdcchain/developers/sdks/javascript) for detailed integration.
 
 ---
 
@@ -285,7 +285,7 @@ See [JavaScript SDK](../sdks/javascript.md) for detailed integration.
 - **XRC721** — NFTs (like ERC721)
 - **XRC404** — Hybrid tokens (fungible + NFT)
 
-See [Token Standards](../smartcontract/tokens.md) for details.
+See [Token Standards](/smartcontract/tokens) for details.
 
 ### How do I create a token?
 
@@ -412,7 +412,7 @@ Bridges carry risks:
 - Use multi-sig wallets for team funds
 - Separate hot wallets (development) from cold wallets (savings)
 
-See [Key Management](../security/key-management.md) for detailed guide.
+See [Key Management](/security/key-management) for detailed guide.
 
 ### Are there known vulnerabilities on XDC?
 
@@ -422,7 +422,7 @@ XDC uses battle-tested EVM code. Common smart contract vulnerabilities apply:
 - Access control issues
 - Front-running
 
-See [Vulnerability Catalog](../security/vulnerabilities.md) for comprehensive list and mitigations.
+See [Vulnerability Catalog](/security/vulnerabilities) for comprehensive list and mitigations.
 
 ### Should I audit my contract before mainnet?
 
@@ -431,7 +431,7 @@ See [Vulnerability Catalog](../security/vulnerabilities.md) for comprehensive li
 - Automated tools (Slither, Mythril)
 - Professional audit (CertiK, Hacken, etc.)
 
-See [Audit Preparation](../security/audit-prep.md) for checklist.
+See [Audit Preparation](/security/audit-prep) for checklist.
 
 ---
 
@@ -521,9 +521,9 @@ Open an issue on [GitHub](https://github.com/XinFinOrg/XDPoSChain/issues) with:
 ## Next Steps
 
 - [Developer Onboarding →](./developers/onboarding.md)
-- [Smart Contract Lifecycle →](../smartcontract/index.md)
-- [Security Best Practices →](../security/security-practices.md)
-- [JavaScript SDK →](../sdks/javascript.md)
+- [Smart Contract Lifecycle →](/smartcontract)
+- [Security Best Practices →](/security/security-practices)
+- [JavaScript SDK →](/xdcchain/developers/sdks/javascript)
 
 ---
 

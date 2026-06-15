@@ -1,23 +1,140 @@
 ---
-sidebar_position: 1
+hide:
+- navigation
+- toc
+
+title: XDC Network Docs
 ---
 
-# XDC Network Documentation
+<style>
+    .md-source-file, .md-content__button.md-icon {
+        display: none;
+    }
 
-Welcome to the XDC Network documentation. Build the future of decentralized finance on the XDC Chain.
+    .section-body {
+        padding: 0;
+        border-top: none;
+        margin: 0.64em auto;
+    }
+</style>
 
-## Quick Links
+# XDC Network: Revolutionizing the Future of Decentralized Finance and Global Trade
 
-- [Learn](/learn) — Blockchain basics and XDC architecture
-- [XDC Chain](/xdcchain) — Core protocol and developer guides
-- [Subnet](/subnet) — Deploy and manage XDC subnets
-- [Enterprise](/enterprise) — Trade finance and RWA tokenization
-- [API Reference](/api) — JSON-RPC and WebSocket APIs
+![XDC Network](./assets/xdc-home.jpg)
 
-## Getting Started
+XDC Network is a pioneering blockchain platform tailored to meet the evolving needs of decentralized finance (DeFi) and global trade. With its unparalleled speed, scalability, and cost-efficiency, XDC Network has become the go-to choice for developers creating decentralized applications (DApps) and for users looking to engage in the next generation of financial and trade ecosystems.
 
-New to XDC? Start with our [Learn section](/learn) to understand blockchain fundamentals and XDC's unique architecture.
+## **Key Features and Benefits of XDC Network**
 
-## Developers
+* **Compatibility with the Ethereum Ecosystem**
 
-Ready to build? Check out the [Developer Onboarding](/xdcchain/developers/onboarding) guide.
+    Developers can seamlessly migrate their Ethereum-based projects to the XDC Network, taking advantage of its superior speed, scalability, and lower transaction costs.
+
+* **Global Trade and Finance Focus**
+
+    XDC Network is specifically designed to cater to the needs of decentralized finance (DeFi) and global trade, offering optimized solutions for businesses and financial institutions.
+
+* **Strong Ecosystem Support**
+
+    Backed by a robust infrastructure, the XDC Network is supported by leading RPC providers, wallets, blockchain explorers, and data indices, along with significant grant programs for developers.
+
+* **Thriving DeFi Ecosystem**
+
+    XDC Network hosts a diverse range of DeFi applications, including decentralized exchanges (DEXs), lending platforms, and asset tokenization services, driving innovation in the financial sector.
+
+* **Community-Driven Growth**
+
+    The XDC Network is powered by a dynamic community of developers, validators, and users who actively contribute to its continuous development and global expansion.
+
+* **Comprehensive Asset Support**
+
+    XDC Network provides extensive support for a wide array of digital assets, ensuring optimal composability and integration opportunities for developers and users alike.
+
+## **Chains**
+
+![image](assets/xdc-architecture.png)
+
+The XDC protocol serves as a messaging and confirmation layer for global payments. Also, the XDC protocol supports smart contracts and Internet of Things (IoT) integrations. As a highly scalable enterprise-grade hybrid blockchain, the XDC protocol boasts a high throughput of 2,000 transactions per second (TPS) and near-instant transaction finality.
+
+<div class="doc-cards">
+<a href="./xdcchain">
+<h3>XDC Chain</h3>
+<p>XDC Network is a pioneering blockchain platform tailored to meet the evolving needs of decentralized finance (DeFi) and global trade. With its unparalleled speed, scalability, and cost-efficiency, XDC Network has become the go-to choice for developers creating decentralized applications (DApps) and for users looking to engage in the next generation of financial and trade ecosystems.</p>
+</a>
+</div>
+
+## **Use Cases**
+
+* **Decentralized Finance (DeFi)**
+
+    XDC Network serves as a hub for DeFi activities, offering users access to a broad spectrum of financial products and services, all powered by its efficient and secure blockchain technology.
+
+* **Trade Finance and Tokenization**
+
+    The XDC Network is optimized for trade finance solutions, enabling the tokenization of real-world assets and providing a platform for secure and transparent global trade transactions.
+
+* **Decentralized Applications (DApps)**
+
+    Developers can build and deploy a variety of DApps on the XDC Network, leveraging its scalable infrastructure, low transaction costs, and compatibility with the Ethereum ecosystem.
+
+* **Supply Chain Management**
+
+    XDC Network offers advanced solutions for decentralized supply chain management, ensuring transparency, efficiency, and traceability across global supply chains.
+
+* **Blockchain and AI Integration**
+
+    As the demand for Artificial Intelligence (AI) grows, XDC Network is paving the way for integrating AI with blockchain technology, providing a robust platform for innovative AI-driven applications.
+
+## **Quick Start: Choose Your Path**
+
+<div class="section-body">
+    <a href="./smartcontract/" class="grid-item">
+        <div>🛠️ Developers</div>
+        <p>Build smart contracts, deploy dApps, and integrate with XDC. Tools, SDKs, and guides for builders.</p>
+    </a>
+    <a href="./xdcchain/developers/node_operators/masternode/" class="grid-item">
+        <div>⚡ Validators</div>
+        <p>Run a masternode, stake XDC, and secure the network. Setup guides and monitoring tools.</p>
+    </a>
+    <a href="./enterprise/" class="grid-item">
+        <div>🏢 Enterprise</div>
+        <p>Trade finance, RWA tokenization, ISO 20022, and private subnets for institutions.</p>
+    </a>
+    <a href="./learn/" class="grid-item">
+        <div>👤 Users</div>
+        <p>Learn the basics, set up a wallet, explore DeFi, and start using XDC.</p>
+    </a>
+</div>
+
+## **Popular Links**
+
+<div class="section-body">
+    <a href="./xdcchain" class="grid-item">
+        <div>XDC Chain</div>
+        <p>Get started with XDC Network: Unlock the power of decentralized finance and global trade.</p>
+    </a>
+    <a href="whitepaper" class="grid-item">
+        <div>White Paper</div>
+        <p>Technical and Business White Paper of the XDC Network</p>
+    </a>
+    <a href="./XDPoSChain" class="grid-item">
+        <div>XDPoSChain documents</div>
+        <p>JSONRPC documents from XDPoSChain</p>
+    </a>
+    <a href="./xdcchain/developers/rpc/" class="grid-item">
+        <div>XDC Network: RPC Endpoints </div>
+        <p>Obtain the RPC Endpoint for XDC Network</p>
+    </a>
+        <a href="https://xinfin.org/setup-masternode" class="grid-item">
+        <div>XDC Network: Set up Node </div>
+        <p>XDC Network Masternodes are the backbone of the network, ensuring lightning-fast transaction validation and enhanced security.</p>
+    </a>
+        <a href="https://xinfin.org/quick-tools-guide" class="grid-item">
+        <div>Developer Tools </div>
+        <p>The XDC Chain Network provides a variety of tools and resources to help developers build and deploy applications on the blockchain.</p>
+    </a>
+    <a href="./subnet/overview" class="grid-item">
+        <div>XDC Subnet</div>
+        <p>XDC Subnet is a technology that allows you to create a secure, scalable, and decentralized network within the XDC Ecosystem.</p>
+    </a>
+</div>

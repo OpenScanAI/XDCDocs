@@ -226,15 +226,15 @@ XDPoS 2.0 introduces several enhancements:
 ### Quick Start
 
 ```bash
-# 1. Install XDC Client
+## 1. Install XDC Client
 git clone https://github.com/XinFinOrg/XDPoSChain
 cd XDPoSChain
 make xdc
 
-# 2. Initialize Node
+## 2. Initialize Node
 ./build/bin/xdc --datadir /data/xdc init genesis.json
 
-# 3. Start Validator
+## 3. Start Validator
 ./build/bin/xdc \
   --datadir /data/xdc \
   --networkid 50 \
@@ -249,7 +249,7 @@ make xdc
 ### Configuration Requirements
 
 ```toml
-# config.toml
+## config.toml
 [Eth]
 NetworkId = 50
 SyncMode = "full"
@@ -280,10 +280,10 @@ HTTPPort = 8545
 ### Prometheus Metrics Endpoint
 
 ```bash
-# Enable metrics
+## Enable metrics
 ./build/bin/xdc --metrics --metrics.addr 0.0.0.0 --metrics.port 6060
 
-# Query metrics
+## Query metrics
 curl http://localhost:6060/debug/metrics/prometheus
 ```
 
@@ -298,7 +298,7 @@ curl http://localhost:6060/debug/metrics/prometheus
 
 ## Further Reading
 
-- [XDPoS White Paper](../whitepaper.md)
+- [XDPoS White Paper](/whitepaper/technical)
 - [Validator Setup Guide](./developers/node_operators/masternode.md)
 - [Staking Economics](./rewards.md)
 - [XDPoS 2.0 Details](./xdpos2.md)

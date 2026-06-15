@@ -25,11 +25,7 @@ const config: Config = {
     [
       'classic',
       {
-        docs: {
-          sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/XinFinOrg/Docs/edit/main/website/',
-          routeBasePath: '/',
-        },
+        docs: false,
         blog: false,
         theme: {
           customCss: [
@@ -42,6 +38,87 @@ const config: Config = {
     ],
   ],
   plugins: [
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'learn',
+        path: 'docs/learn',
+        routeBasePath: 'learn',
+        sidebarPath: './sidebars/learn.ts',
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'xdcchain',
+        path: 'docs/xdcchain',
+        routeBasePath: 'xdcchain',
+        sidebarPath: './sidebars/xdcchain.ts',
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'subnet',
+        path: 'docs/subnet',
+        routeBasePath: 'subnet',
+        sidebarPath: './sidebars/subnet.ts',
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'enterprise',
+        path: 'docs/enterprise',
+        routeBasePath: 'enterprise',
+        sidebarPath: './sidebars/enterprise.ts',
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'api',
+        path: 'docs/api',
+        routeBasePath: 'api',
+        sidebarPath: './sidebars/api.ts',
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'smartcontract',
+        path: 'docs/smartcontract',
+        routeBasePath: 'smartcontract',
+        sidebarPath: './sidebars/smartcontract.ts',
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'announce',
+        path: 'docs/announce',
+        routeBasePath: 'announce',
+        sidebarPath: './sidebars/announce.ts',
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'security',
+        path: 'docs/security',
+        routeBasePath: 'security',
+        sidebarPath: './sidebars/security.ts',
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'whitepaper',
+        path: 'docs/whitepaper',
+        routeBasePath: 'whitepaper',
+        sidebarPath: './sidebars/whitepaper.ts',
+      },
+    ],
     [
       require.resolve('docusaurus-lunr-search'),
       {
@@ -57,75 +134,53 @@ const config: Config = {
       disableSwitch: false,
     },
     navbar: {
-      title: 'XDC Network',
+      title: '',
       logo: {
         alt: 'XDC Network Logo',
         src: 'img/logo-dark.svg',
         srcDark: 'img/logo.svg',
       },
-      items: [
-        {
-          type: 'search',
-          position: 'right',
-        },
-      ],
-    },
-    secondaryNavbar: {
-      items: [
-        {
-          to: '/learn',
-          label: 'Learn',
-        },
-        {
-          to: '/xdcchain',
-          label: 'XDC Chain',
-        },
-        {
-          to: '/subnet',
-          label: 'Subnet',
-        },
-        {
-          to: '/enterprise',
-          label: 'Enterprise',
-        },
-        {
-          to: '/api',
-          label: 'API',
-        },
-      ],
+      items: [],
     },
     footer: {
       style: 'dark',
       links: [
         {
-          title: 'Docs',
+          title: 'Explore',
           items: [
-            {label: 'Learn', to: '/learn'},
-            {label: 'XDC Chain', to: '/xdcchain'},
-            {label: 'Subnet', to: '/subnet'},
-            {label: 'Enterprise', to: '/enterprise'},
-            {label: 'API Reference', to: '/api'},
+            {label: 'Official Website', href: 'https://xinfin.org/'},
+            {label: 'Get XDC', href: 'https://xinfin.org/get-xdc'},
+            {label: 'XDC Wallets', href: 'https://xinfin.org/wallets'},
+            {label: 'XDC Subnet', href: 'https://xinfin.org/xdc-subnet'},
           ],
         },
         {
           title: 'Community',
           items: [
-            {label: 'Community', to: '/community'},
-            {label: 'Dev Ecosystem', to: '/dev-ecosystem'},
-            {label: 'Partners', to: '/partners'},
-            {label: 'Join Community', to: '/join-community'},
-            {label: 'Events', to: '/events'},
-            {label: 'Community Bounty', to: '/community-bounty'},
+            {label: 'Dev Ecosystem Partners', href: 'https://xinfin.org/developers-ecosystem-partners'},
+            {label: 'Join Community', href: 'https://xinfin.org/join-community'},
+            {label: 'Events', href: 'https://xinfin.org/events'},
+            {label: 'Community Bounty', href: 'https://xinfin.org/community-bounty'},
+          ],
+        },
+        {
+          title: 'Announcements',
+          items: [
+            {label: 'Announcements', to: '/announce'},
+          ],
+        },
+        {
+          title: 'Whitepaper',
+          items: [
+            {label: 'Whitepaper', to: '/whitepaper/technical'},
           ],
         },
         {
           title: 'Other Links',
           items: [
-            {label: 'Privacy Policy', to: '/privacy-policy'},
-            {label: 'Terms of Use', to: '/terms-of-use'},
-            {label: 'Contact Us', to: '/contact'},
-            {label: 'GitHub', href: 'https://github.com/XinFinOrg'},
-            {label: 'XinFin.org', href: 'https://xinfin.org'},
+            {label: 'Privacy Policy', href: '#'},
+            {label: 'Terms of Use', href: '#'},
+            {label: 'Contact Us', href: 'https://xinfin.org/join-community'},
           ],
         },
       ],
