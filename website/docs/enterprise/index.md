@@ -104,5 +104,6 @@ Contact **enterprise@xdc.org** to discuss your requirements.
 
 ---
 
-!!! tip "Enterprise Partnerships"
-    XDC Network partners with leading institutions including SBI Group, R3, and TradeFinex to deliver enterprise blockchain solutions.
+:::tip[Enterprise Partnerships]
+XDC Network partners with leading institutions including SBI Group, R3, and TradeFinex to deliver enterprise blockchain solutions.
+:::

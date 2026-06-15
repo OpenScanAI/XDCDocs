@@ -225,11 +225,13 @@ async function submitDocuments(lcId, documentHash) {
 
 ---
 
-!!! example "Global Commodity Trading"
-    A leading commodity trader reduced settlement time from 7 days to 2 hours using XDC-based digital LCs, saving over $2M annually in operational costs.
+:::tip[Global Commodity Trading]
+A leading commodity trader reduced settlement time from 7 days to 2 hours using XDC-based digital LCs, saving over $2M annually in operational costs.
+:::
 
-!!! example "Cross-Border Invoice Financing"
-    An SME exporter accessed invoice financing within 24 hours instead of the typical 60-day wait, improving cash flow by 40%.
+:::tip[Cross-Border Invoice Financing]
+An SME exporter accessed invoice financing within 24 hours instead of the typical 60-day wait, improving cash flow by 40%.
+:::
 
 ## Getting Started
 

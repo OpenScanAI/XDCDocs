@@ -249,5 +249,6 @@ Cross-chain bridge technology connecting XDC mainnet with subnets.
 
 ---
 
-!!! note "Missing a term?"
-    Suggest additions by editing this page on [GitHub](https://github.com/XinFinOrg/Docs/edit/main/docs/learn/glossary.md).
+:::note[Missing a term?]
+Suggest additions by editing this page on [GitHub](https://github.com/XinFinOrg/Docs/edit/main/docs/learn/glossary.md).
+:::

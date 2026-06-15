@@ -162,5 +162,6 @@ Ready to explore XDC Network?
 
 ---
 
-!!! question "Still have questions?"
-    Check our [FAQ](https://xinfin.org/faqs) or ask in [Discord](https://discord.gg/xdc).
+:::tip[Still have questions?]
+Check our [FAQ](https://xinfin.org/faqs) or ask in [Discord](https://discord.gg/xdc).
+:::
