@@ -3,6 +3,9 @@ title: Environment Setup
 description: Set up your local development environment for XDC smart contracts — Node.js, Hardhat, Foundry, VS Code, MetaMask, and testnet XDC.
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 Difficulty: Beginner | Time: ~15 minutes | Tools: Node.js 18+, Git, VS Code, MetaMask
 
 # Environment Setup
@@ -21,41 +24,55 @@ This guide installs everything you need to develop, test, and deploy smart contr
 
 Hardhat requires Node.js 18 or later.
 
-=== "Windows"
 
+<Tabs>
+  <TabItem value="windows" label="Windows">
+    
     1. Download the LTS installer from [nodejs.org](https://nodejs.org/)
     2. Run the installer and follow the prompts
     3. Verify installation:
-
+    
     ```powershell title="PowerShell"
     node --version
     # v20.x.x or higher
     npm --version
     # 10.x.x or higher
     ```
+  </TabItem>
+</Tabs>
 
-=== "macOS"
 
+
+<Tabs>
+  <TabItem value="macos" label="macOS">
+    
     ```bash title="Terminal"
     # Using Homebrew
     brew install node
-
+    
     # Verify
     node --version
     npm --version
     ```
+  </TabItem>
+</Tabs>
 
-=== "Linux"
 
+
+<Tabs>
+  <TabItem value="linux" label="Linux">
+    
     ```bash title="Terminal"
     # Ubuntu/Debian
     curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
     sudo apt-get install -y nodejs
-
+    
     # Verify
     node --version
     npm --version
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -63,21 +80,35 @@ Hardhat requires Node.js 18 or later.
 
 Git is required for cloning repositories and managing project versions.
 
-=== "Windows"
 
+<Tabs>
+  <TabItem value="windows" label="Windows">
+    
     Download from [git-scm.com](https://git-scm.com/download/win) and run the installer.
+  </TabItem>
+</Tabs>
 
-=== "macOS"
 
+
+<Tabs>
+  <TabItem value="macos" label="macOS">
+    
     ```bash title="Terminal"
     brew install git
     ```
+  </TabItem>
+</Tabs>
 
-=== "Linux"
 
+
+<Tabs>
+  <TabItem value="linux" label="Linux">
+    
     ```bash title="Terminal"
     sudo apt-get install git
     ```
+  </TabItem>
+</Tabs>
 
 Verify:
 

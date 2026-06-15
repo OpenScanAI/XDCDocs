@@ -3,6 +3,9 @@ title: JavaScript & TypeScript SDK Guide
 description: Complete guide to building dApps on XDC using web3.js, ethers.js, and React with XDC-specific configurations and copy-pasteable code.
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 **Difficulty:** Beginner | **Time:** ~20 minutes | **Tools:** Node.js `v18+`, npm, MetaMask
 
 # JavaScript & TypeScript SDK Guide
@@ -17,15 +20,24 @@ This page covers everything needed to connect a JavaScript or TypeScript applica
 
 ## 1. Install Dependencies
 
-=== "npm"
+
+<Tabs>
+  <TabItem value="npm" label="npm">
     ```bash
     npm install web3 ethers
     ```
+  </TabItem>
+</Tabs>
 
-=== "yarn"
+
+
+<Tabs>
+  <TabItem value="yarn" label="yarn">
     ```bash
     yarn add web3 ethers
     ```
+  </TabItem>
+</Tabs>
 
 Expected output:
 
@@ -68,15 +80,17 @@ export const XDC_DEVNET = {
 
 ## 3. Connect MetaMask to XDC
 
-=== "JavaScript"
+
+<Tabs>
+  <TabItem value="javascript" label="JavaScript">
     ```javascript title="connect-wallet.js"
     import { XDC_APOTHEM } from './networks.js';
-
+    
     export async function connectWallet() {
       if (!window.ethereum) {
         throw new Error('MetaMask not installed');
       }
-
+    
       // Add XDC Apothem to MetaMask
       await window.ethereum.request({
         method: 'wallet_addEthereumChain',
@@ -88,31 +102,36 @@ export const XDC_DEVNET = {
           blockExplorerUrls: [XDC_APOTHEM.explorer]
         }]
       });
-
+    
       // Request account access
       const accounts = await window.ethereum.request({
         method: 'eth_requestAccounts'
       });
-
+    
       return accounts[0]; // Returns 0x... format
     }
     ```
+  </TabItem>
+</Tabs>
 
-=== "TypeScript"
+
+
+<Tabs>
+  <TabItem value="typescript" label="TypeScript">
     ```typescript title="connect-wallet.ts"
     import { XDC_APOTHEM } from './networks.js';
-
+    
     declare global {
       interface Window {
         ethereum?: any;
       }
     }
-
+    
     export async function connectWallet(): Promise<string> {
       if (!window.ethereum) {
         throw new Error('MetaMask not installed');
       }
-
+    
       await window.ethereum.request({
         method: 'wallet_addEthereumChain',
         params: [{
@@ -123,14 +142,16 @@ export const XDC_DEVNET = {
           blockExplorerUrls: [XDC_APOTHEM.explorer]
         }]
       });
-
+    
       const accounts: string[] = await window.ethereum.request({
         method: 'eth_requestAccounts'
       });
-
+    
       return accounts[0];
     }
     ```
+  </TabItem>
+</Tabs>
 
 Expected output in browser console:
 
@@ -143,48 +164,57 @@ Connected: 0x3f5CE5FBFe3E9af3971dD833D26bA9b5C936f0bB
 
 ## 4. Read On-Chain Data
 
-=== "web3.js"
+
+<Tabs>
+  <TabItem value="web3-js" label="web3.js">
     ```javascript title="read-data.js"
     import Web3 from 'web3';
     import { XDC_APOTHEM } from './networks.js';
-
+    
     const web3 = new Web3(XDC_APOTHEM.rpc);
-
+    
     async function getBalance(address) {
       // Accepts both 0x... and xdc... formats
       const cleanAddress = address.startsWith('xdc')
         ? '0x' + address.slice(3)
         : address;
-
+    
       const balanceWei = await web3.eth.getBalance(cleanAddress);
       const balanceXdc = web3.utils.fromWei(balanceWei, 'ether');
       return balanceXdc;
     }
-
+    
     getBalance('0x3f5CE5FBFe3E9af3971dD833D26bA9b5C936f0bB')
       .then(bal => console.log(`Balance: ${bal} XDC`));
     ```
+  </TabItem>
+</Tabs>
 
-=== "ethers.js"
+
+
+<Tabs>
+  <TabItem value="ethers-js" label="ethers.js">
     ```javascript title="read-data.js"
     import { ethers } from 'ethers';
     import { XDC_APOTHEM } from './networks.js';
-
+    
     const provider = new ethers.JsonRpcProvider(XDC_APOTHEM.rpc);
-
+    
     async function getBalance(address) {
       const cleanAddress = address.startsWith('xdc')
         ? '0x' + address.slice(3)
         : address;
-
+    
       const balanceWei = await provider.getBalance(cleanAddress);
       const balanceXdc = ethers.formatEther(balanceWei);
       return balanceXdc;
     }
-
+    
     getBalance('0x3f5CE5FBFe3E9af3971dD833D26bA9b5C936f0bB')
       .then(bal => console.log(`Balance: ${bal} XDC`));
     ```
+  </TabItem>
+</Tabs>
 
 Expected output:
 
@@ -197,22 +227,24 @@ Balance: 1250.5 XDC
 !!! tip "Always deploy to Apothem first"
     Chain ID 51. Free testnet XDC at https://faucet.apothem.network
 
-=== "web3.js"
+
+<Tabs>
+  <TabItem value="web3-js" label="web3.js">
     ```javascript title="send-tx.js"
     import Web3 from 'web3';
     import { XDC_APOTHEM } from './networks.js';
-
+    
     const web3 = new Web3(window.ethereum);
-
+    
     async function sendXdc(toAddress, amount) {
       const accounts = await web3.eth.getAccounts();
       const from = accounts[0];
-
+    
       // Handle xdc... prefix
       const cleanTo = toAddress.startsWith('xdc')
         ? '0x' + toAddress.slice(3)
         : toAddress;
-
+    
       const tx = {
         from,
         to: cleanTo,
@@ -220,41 +252,48 @@ Balance: 1250.5 XDC
         gas: 21000,
         gasPrice: await web3.eth.getGasPrice()
       };
-
+    
       const receipt = await web3.eth.sendTransaction(tx);
       console.log('Tx hash:', receipt.transactionHash);
       return receipt;
     }
-
+    
     sendXdc('xdc3f5CE5FBFe3E9af3971dD833D26bA9b5C936f0bB', 1.5);
     ```
+  </TabItem>
+</Tabs>
 
-=== "ethers.js"
+
+
+<Tabs>
+  <TabItem value="ethers-js" label="ethers.js">
     ```javascript title="send-tx.js"
     import { ethers } from 'ethers';
     import { XDC_APOTHEM } from './networks.js';
-
+    
     const provider = new ethers.BrowserProvider(window.ethereum);
-
+    
     async function sendXdc(toAddress, amount) {
       const signer = await provider.getSigner();
-
+    
       const cleanTo = toAddress.startsWith('xdc')
         ? '0x' + toAddress.slice(3)
         : toAddress;
-
+    
       const tx = await signer.sendTransaction({
         to: cleanTo,
         value: ethers.parseEther(amount.toString())
       });
-
+    
       const receipt = await tx.wait();
       console.log('Tx hash:', tx.hash);
       return receipt;
     }
-
+    
     sendXdc('xdc3f5CE5FBFe3E9af3971dD833D26bA9b5C936f0bB', 1.5);
     ```
+  </TabItem>
+</Tabs>
 
 Expected output:
 
@@ -264,10 +303,12 @@ Tx hash: 0xabc123...
 
 ## 6. Interact with a Smart Contract
 
-=== "web3.js"
+
+<Tabs>
+  <TabItem value="web3-js" label="web3.js">
     ```javascript title="contract-interaction.js"
     import Web3 from 'web3';
-
+    
     const ABI = [
       {
         "inputs": [],
@@ -284,18 +325,18 @@ Tx hash: 0xabc123...
         "type": "function"
       }
     ];
-
+    
     const CONTRACT_ADDRESS = '0x...'; // Your deployed contract
-
+    
     const web3 = new Web3(window.ethereum);
     const contract = new web3.eth.Contract(ABI, CONTRACT_ADDRESS);
-
+    
     async function readMessage() {
       const msg = await contract.methods.message().call();
       console.log('Message:', msg);
       return msg;
     }
-
+    
     async function updateMessage(newMessage) {
       const accounts = await web3.eth.getAccounts();
       const receipt = await contract.methods.updateMessage(newMessage)
@@ -304,27 +345,32 @@ Tx hash: 0xabc123...
       return receipt;
     }
     ```
+  </TabItem>
+</Tabs>
 
-=== "ethers.js"
+
+
+<Tabs>
+  <TabItem value="ethers-js" label="ethers.js">
     ```javascript title="contract-interaction.js"
     import { ethers } from 'ethers';
-
+    
     const ABI = [
       "function message() view returns (string)",
       "function updateMessage(string _message)"
     ];
-
+    
     const CONTRACT_ADDRESS = '0x...'; // Your deployed contract
-
+    
     const provider = new ethers.BrowserProvider(window.ethereum);
-
+    
     async function readMessage() {
       const contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, provider);
       const msg = await contract.message();
       console.log('Message:', msg);
       return msg;
     }
-
+    
     async function updateMessage(newMessage) {
       const signer = await provider.getSigner();
       const contract = new ethers.Contract(CONTRACT_ADDRESS, ABI, signer);
@@ -334,43 +380,54 @@ Tx hash: 0xabc123...
       return receipt;
     }
     ```
+  </TabItem>
+</Tabs>
 
 ## 7. Listen for Events
 
-=== "web3.js"
+
+<Tabs>
+  <TabItem value="web3-js" label="web3.js">
     ```javascript title="events.js"
     import Web3 from 'web3';
     import { XDC_APOTHEM } from './networks.js';
-
+    
     const web3 = new Web3(XDC_APOTHEM.rpc);
-
+    
     // Subscribe to new blocks
     const subscription = web3.eth.subscribe('newBlockHeaders')
       .on('data', block => {
         console.log('New block:', block.number);
       })
       .on('error', err => console.error(err));
-
+    
     // Stop after 60 seconds
     setTimeout(() => subscription.unsubscribe(), 60000);
     ```
+  </TabItem>
+</Tabs>
 
-=== "ethers.js"
+
+
+<Tabs>
+  <TabItem value="ethers-js" label="ethers.js">
     ```javascript title="events.js"
     import { ethers } from 'ethers';
     import { XDC_APOTHEM } from './networks.js';
-
+    
     const provider = new ethers.WebSocketProvider(
       'wss://rpc.xinfin.network'
     );
-
+    
     provider.on('block', blockNumber => {
       console.log('New block:', blockNumber);
     });
-
+    
     // Stop after 60 seconds
     setTimeout(() => provider.destroy(), 60000);
     ```
+  </TabItem>
+</Tabs>
 
 Expected output:
 

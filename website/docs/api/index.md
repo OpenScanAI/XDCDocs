@@ -1,3 +1,6 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # API Reference
 
 Complete API documentation for interacting with XDC Network.
@@ -18,7 +21,9 @@ The JSON-RPC API is fully compatible with Ethereum's JSON-RPC specification. XDC
 
 ### Connect to XDC Network
 
-=== "JavaScript (Web3.js)"
+
+<Tabs>
+  <TabItem value="javascript-web3-js" label="JavaScript (Web3.js)">
     ```javascript
     const Web3 = require('web3');
     
@@ -28,8 +33,13 @@ The JSON-RPC API is fully compatible with Ethereum's JSON-RPC specification. XDC
     // Testnet (Apothem)
     const web3Testnet = new Web3('https://rpc.apothem.network');
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const { ethers } = require('ethers');
     
@@ -39,8 +49,13 @@ The JSON-RPC API is fully compatible with Ethereum's JSON-RPC specification. XDC
     // Testnet
     const testnetProvider = new ethers.JsonRpcProvider('https://rpc.apothem.network');
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     from web3 import Web3
     
@@ -50,13 +65,20 @@ The JSON-RPC API is fully compatible with Ethereum's JSON-RPC specification. XDC
     # Testnet
     w3_testnet = Web3(Web3.HTTPProvider('https://rpc.apothem.network'))
     ```
+  </TabItem>
+</Tabs>
 
-=== "cURL"
+
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
       -d '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}'
     ```
+  </TabItem>
+</Tabs>
 
 ## RPC Endpoints
 

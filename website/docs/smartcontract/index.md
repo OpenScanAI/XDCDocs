@@ -3,6 +3,9 @@ title: Smart Contract Development on XDC
 description: Complete developer lifecycle for XDC smart contracts — from environment setup to mainnet deployment. EVM-compatible, 2-second finality, enterprise-ready.
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 Difficulty: Beginner | Time: ~2 hours (full lifecycle) | Tools: Solidity, Hardhat/Foundry, MetaMask
 
 # Smart Contract Development on XDC
@@ -55,29 +58,43 @@ By following this lifecycle guide, you will:
 
 If you want to deploy immediately without reading the full lifecycle:
 
-=== "Hardhat"
 
+<Tabs>
+  <TabItem value="hardhat" label="Hardhat">
+    
     ```bash
     npx hardhat init
     # Select "Create a TypeScript project"
     # Edit hardhat.config.ts with XDC network settings
     npx hardhat run scripts/deploy.ts --network apothem
     ```
+  </TabItem>
+</Tabs>
 
-=== "Foundry"
 
+
+<Tabs>
+  <TabItem value="foundry" label="Foundry">
+    
     ```bash
     forge init
     # Edit foundry.toml with XDC RPC endpoints
     forge script script/Counter.s.sol --rpc-url apothem --broadcast
     ```
+  </TabItem>
+</Tabs>
 
-=== "Remix (Browser)"
 
+
+<Tabs>
+  <TabItem value="remix-browser" label="Remix (Browser)">
+    
     1. Open [remix.xinfin.network](https://remix.xinfin.network/)
     2. Write your contract
     3. Select "Injected Provider — MetaMask"
     4. Click Deploy
+  </TabItem>
+</Tabs>
 
 For the complete guided experience, continue to [Environment Setup](./setup.md).
 

@@ -1,3 +1,6 @@
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Gas & Fees on XDC Network
 
 Understanding how transaction fees work on XDC Network.
@@ -67,7 +70,9 @@ Transaction Fee = Gas Used × Gas Price
 
 ### In Code
 
-=== "JavaScript (Web3.js)"
+
+<Tabs>
+  <TabItem value="javascript-web3-js" label="JavaScript (Web3.js)">
     ```javascript
     const Xdc3 = require('xdc3');
     const xdc3 = new Xdc3('https://rpc.xinfin.network');
@@ -85,8 +90,13 @@ Transaction Fee = Gas Used × Gas Price
         gas: 21000
     });
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const { ethers } = require('ethers');
     const provider = new ethers.JsonRpcProvider('https://rpc.xinfin.network');
@@ -102,6 +112,8 @@ Transaction Fee = Gas Used × Gas Price
         gasPrice: ethers.parseUnits('0.25', 'gwei')
     });
     ```
+  </TabItem>
+</Tabs>
 
 ## Estimating Gas
 

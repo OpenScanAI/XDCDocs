@@ -3,6 +3,9 @@ title: Writing Your First Contract
 description: Write, compile, and understand a Solidity smart contract on XDC. Covers Solidity basics, XDC-specific considerations, and the Counter example.
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 Difficulty: Beginner | Time: ~20 minutes | Tools: Solidity 0.8.24, VS Code
 
 # Writing Your First Contract
@@ -182,39 +185,53 @@ contract Counter {
 
 ## Step 4 — Compile
 
-=== "Hardhat"
 
+<Tabs>
+  <TabItem value="hardhat" label="Hardhat">
+    
     ```bash title="Terminal"
     npx hardhat compile
     ```
-
+    
     **Expected output:**
-
+    
     ```
     Compiled 1 Solidity file successfully (evm target: shanghai).
     ```
+  </TabItem>
+</Tabs>
 
-=== "Foundry"
 
+
+<Tabs>
+  <TabItem value="foundry" label="Foundry">
+    
     ```bash title="Terminal"
     forge build
     ```
-
+    
     **Expected output:**
-
+    
     ```
     [⠊] Compiling...
     [⠒] Compiling 1 files with Solc 0.8.24
     [⠢] Solc 0.8.24 finished in 1.23s
     Compiler run successful!
     ```
+  </TabItem>
+</Tabs>
 
-=== "Remix"
 
+
+<Tabs>
+  <TabItem value="remix" label="Remix">
+    
     1. Open [remix.xinfin.network](https://remix.xinfin.network/)
     2. Create `Counter.sol` in the contracts folder
     3. Select compiler version `0.8.24`
     4. Click **Compile**
+  </TabItem>
+</Tabs>
 
 ---
 

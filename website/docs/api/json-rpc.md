@@ -3,6 +3,9 @@ title: JSON-RPC API Reference
 description: Complete reference for XDC Network JSON-RPC methods. Parameters, returns, examples in curl, JavaScript, and Python.
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # JSON-RPC API Reference
 
 XDC Network is fully compatible with the Ethereum JSON-RPC API. This reference documents all supported methods with parameter specifications, return types, and copy-pasteable examples.
@@ -101,38 +104,60 @@ Returns the number of the most recent block.
 
 **Returns:** `QUANTITY` — Integer block number (hex)
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
       -d '{"jsonrpc":"2.0","method":"eth_blockNumber","params":[],"id":1}'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Web3.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-web3-js" label="JavaScript (Web3.js)">
     ```javascript
     const Web3 = require('web3');
     const web3 = new Web3('https://rpc.xinfin.network');
     const blockNumber = await web3.eth.getBlockNumber();
     console.log(blockNumber);
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const { ethers } = require('ethers');
     const provider = new ethers.JsonRpcProvider('https://rpc.xinfin.network');
     const blockNumber = await provider.getBlockNumber();
     console.log(blockNumber);
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     from web3 import Web3
     w3 = Web3(Web3.HTTPProvider('https://rpc.xinfin.network'))
     block_number = w3.eth.block_number
     print(block_number)
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -140,6 +165,8 @@ Returns the number of the most recent block.
       "result": "0x5e4b8c3"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -151,26 +178,43 @@ Returns the chain ID of the current network.
 
 **Returns:** `QUANTITY` — Chain ID (hex)
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
       -d '{"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":1}'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const chainId = await provider.getNetwork();
     console.log(chainId.chainId);  // 50n
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     chain_id = w3.eth.chain_id
     print(chain_id)  # 50
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -178,6 +222,8 @@ Returns the chain ID of the current network.
       "result": "0x32"
     }
     ```
+  </TabItem>
+</Tabs>
 
 | Network | Chain ID (hex) | Chain ID (decimal) |
 |---------|----------------|-------------------|
@@ -200,7 +246,9 @@ Returns the balance of an address in wei.
 
 **Returns:** `QUANTITY` — Balance in wei (hex)
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -211,26 +259,46 @@ Returns the balance of an address in wei.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Web3.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-web3-js" label="JavaScript (Web3.js)">
     ```javascript
     const balance = await web3.eth.getBalance('0x71C7656EC7ab88b098defB751B7401B5f6d8976F');
     console.log(web3.utils.fromWei(balance, 'ether'), 'XDC');
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const balance = await provider.getBalance('0x71C7656EC7ab88b098defB751B7401B5f6d8976F');
     console.log(ethers.formatEther(balance), 'XDC');
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     balance = w3.eth.get_balance('0x71C7656EC7ab88b098defB751B7401B5f6d8976F')
     print(Web3.from_wei(balance, 'ether'), 'XDC')
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -238,6 +306,8 @@ Returns the balance of an address in wei.
       "result": "0x8ac7230489e80000"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -254,7 +324,9 @@ Returns the number of transactions sent from an address (nonce).
 
 **Returns:** `QUANTITY` — Transaction count / nonce (hex)
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -265,20 +337,35 @@ Returns the number of transactions sent from an address (nonce).
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Web3.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-web3-js" label="JavaScript (Web3.js)">
     ```javascript
     const nonce = await web3.eth.getTransactionCount('0x71C7656EC7ab88b098defB751B7401B5f6d8976F');
     console.log(nonce);
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     nonce = w3.eth.get_transaction_count('0x71C7656EC7ab88b098defB751B7401B5f6d8976F')
     print(nonce)
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -286,6 +373,8 @@ Returns the number of transactions sent from an address (nonce).
       "result": "0x29"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -297,26 +386,43 @@ Returns the current gas price in wei.
 
 **Returns:** `QUANTITY` — Gas price in wei (hex)
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
       -d '{"jsonrpc":"2.0","method":"eth_gasPrice","params":[],"id":1}'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const gasPrice = await provider.getFeeData();
     console.log(ethers.formatUnits(gasPrice.gasPrice, 'gwei'), 'gwei');
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     gas_price = w3.eth.gas_price
     print(Web3.from_wei(gas_price, 'gwei'), 'gwei')
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -324,6 +430,8 @@ Returns the current gas price in wei.
       "result": "0x3b9aca00"
     }
     ```
+  </TabItem>
+</Tabs>
 
 > 💡 **Note:** XDC gas price is typically 0.25 Gwei (`0x3b9aca00` = 1 Gwei). The network may return a higher value; use 0.25 Gwei for standard transactions.
 
@@ -355,7 +463,9 @@ Estimates the gas required for a transaction.
 
 **Returns:** `QUANTITY` — Estimated gas (hex)
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -371,8 +481,13 @@ Estimates the gas required for a transaction.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const gasEstimate = await provider.estimateGas({
       to: '0xdAC17F958D2ee523a2206206994597C13D831ec7',
@@ -380,8 +495,13 @@ Estimates the gas required for a transaction.
     });
     console.log(gasEstimate.toString());
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     gas = w3.eth.estimate_gas({
         'to': '0xdAC17F958D2ee523a2206206994597C13D831ec7',
@@ -389,8 +509,13 @@ Estimates the gas required for a transaction.
     })
     print(gas)
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -398,6 +523,8 @@ Estimates the gas required for a transaction.
       "result": "0x5208"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -413,7 +540,9 @@ Submits a pre-signed transaction to the network.
 
 **Returns:** `DATA` — Transaction hash (`0x...`)
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -424,8 +553,13 @@ Submits a pre-signed transaction to the network.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const signedTx = await wallet.signTransaction({
       to: '0xdAC17F958D2ee523a2206206994597C13D831ec7',
@@ -437,8 +571,13 @@ Submits a pre-signed transaction to the network.
     const txHash = await provider.send('eth_sendRawTransaction', [signedTx]);
     console.log(txHash);
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     signed_tx = w3.eth.account.sign_transaction({
         'to': '0xdAC17F958D2ee523a2206206994597C13D831ec7',
@@ -451,8 +590,13 @@ Submits a pre-signed transaction to the network.
     tx_hash = w3.eth.send_raw_transaction(signed_tx.rawTransaction)
     print(tx_hash.hex())
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -460,6 +604,8 @@ Submits a pre-signed transaction to the network.
       "result": "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -487,7 +633,9 @@ Executes a read-only call without creating a transaction.
 
 **Returns:** `DATA` — Return value of the call
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -501,8 +649,13 @@ Executes a read-only call without creating a transaction.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const data = await provider.call({
       to: '0xdAC17F958D2ee523a2206206994597C13D831ec7',
@@ -510,8 +663,13 @@ Executes a read-only call without creating a transaction.
     });
     console.log(data);
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     result = w3.eth.call({
         'to': '0xdAC17F958D2ee523a2206206994597C13D831ec7',
@@ -519,8 +677,13 @@ Executes a read-only call without creating a transaction.
     })
     print(result.hex())
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -528,6 +691,8 @@ Executes a read-only call without creating a transaction.
       "result": "0x0000000000000000000000000000000000000000000000000000000000000064"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -544,7 +709,9 @@ Returns block information by block number.
 
 **Returns:** `Block Object` or `null`
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -555,20 +722,35 @@ Returns block information by block number.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const block = await provider.getBlock('latest');
     console.log(block.number, block.hash, block.timestamp);
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     block = w3.eth.get_block('latest')
     print(block.number, block.hash.hex(), block.timestamp)
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -596,6 +778,8 @@ Returns block information by block number.
       }
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -612,7 +796,9 @@ Returns block information by block hash.
 
 **Returns:** `Block Object` or `null`
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -623,18 +809,30 @@ Returns block information by block hash.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const block = await provider.getBlock('0xabc123...');
     console.log(block);
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     block = w3.eth.get_block('0xabc123...')
     print(block)
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -650,7 +848,9 @@ Returns transaction information by transaction hash.
 
 **Returns:** `Transaction Object` or `null`
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -661,20 +861,35 @@ Returns transaction information by transaction hash.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const tx = await provider.getTransaction('0x88df0164...');
     console.log(tx.hash, tx.from, tx.to, tx.value);
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     tx = w3.eth.get_transaction('0x88df0164...')
     print(tx)
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -697,6 +912,8 @@ Returns transaction information by transaction hash.
       }
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -712,7 +929,9 @@ Returns the receipt of a mined transaction.
 
 **Returns:** `Receipt Object` or `null`
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -723,20 +942,35 @@ Returns the receipt of a mined transaction.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const receipt = await provider.getTransactionReceipt('0x88df0164...');
     console.log(receipt.status, receipt.gasUsed, receipt.logs.length);
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     receipt = w3.eth.get_transaction_receipt('0x88df0164...')
     print(receipt.status, receipt.gasUsed, len(receipt.logs))
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -755,6 +989,8 @@ Returns the receipt of a mined transaction.
       }
     }
     ```
+  </TabItem>
+</Tabs>
 
 > 💡 **Status:** `0x1` = success, `0x0` = failure. Always check `status` after sending a transaction.
 
@@ -782,7 +1018,9 @@ Returns logs matching filter criteria.
 
 **Returns:** `array` — Array of log objects
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -798,8 +1036,13 @@ Returns logs matching filter criteria.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const logs = await provider.getLogs({
       fromBlock: '0x5e4b8c0',
@@ -809,8 +1052,13 @@ Returns logs matching filter criteria.
     });
     console.log(logs);
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     logs = w3.eth.get_logs({
         'fromBlock': '0x5e4b8c0',
@@ -820,8 +1068,13 @@ Returns logs matching filter criteria.
     })
     print(logs)
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -845,6 +1098,8 @@ Returns logs matching filter criteria.
       ]
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -861,7 +1116,9 @@ Returns code at a given address.
 
 **Returns:** `DATA` — Bytecode at the address (`0x` for EOA)
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -872,20 +1129,35 @@ Returns code at a given address.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const code = await provider.getCode('0xdAC17F958D2ee523a2206206994597C13D831ec7');
     console.log(code);  // Returns bytecode or "0x" for EOA
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     code = w3.eth.get_code('0xdAC17F958D2ee523a2206206994597C13D831ec7')
     print(code.hex())
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -893,6 +1165,8 @@ Returns code at a given address.
       "result": "0x608060405234801561001057600080fd5b50..."
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -910,7 +1184,9 @@ Returns the value from a storage position at a given address.
 
 **Returns:** `DATA` — Storage value at the position
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -921,14 +1197,24 @@ Returns the value from a storage position at a given address.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     value = w3.eth.get_storage_at('0xdAC17F958D2ee523a2206206994597C13D831ec7', 0)
     print(value.hex())
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -936,6 +1222,8 @@ Returns the value from a storage position at a given address.
       "result": "0x0000000000000000000000000000000000000000000000000000000000000000"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -951,7 +1239,9 @@ Returns the number of transactions in a block by block number.
 
 **Returns:** `QUANTITY` — Transaction count
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -962,14 +1252,24 @@ Returns the number of transactions in a block by block number.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const count = await provider.send('eth_getBlockTransactionCountByNumber', ['latest']);
     console.log(count);
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -977,6 +1277,8 @@ Returns the number of transactions in a block by block number.
       "result": "0x5"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -992,7 +1294,9 @@ Returns the number of transactions in a block by block hash.
 
 **Returns:** `QUANTITY` — Transaction count
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -1003,6 +1307,8 @@ Returns the number of transactions in a block by block hash.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1019,7 +1325,9 @@ Returns a transaction by block number and transaction index.
 
 **Returns:** `Transaction Object` or `null`
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -1030,6 +1338,8 @@ Returns a transaction by block number and transaction index.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1046,7 +1356,9 @@ Returns a transaction by block hash and transaction index.
 
 **Returns:** `Transaction Object` or `null`
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -1057,6 +1369,8 @@ Returns a transaction by block hash and transaction index.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1072,7 +1386,9 @@ Returns the number of uncles in a block by block number.
 
 **Returns:** `QUANTITY` — Uncle count
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -1083,6 +1399,8 @@ Returns the number of uncles in a block by block number.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1142,7 +1460,9 @@ Returns new log entries since the last poll for a filter created with `eth_newFi
 
 **Returns:** `array` — Array of log objects
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -1153,6 +1473,8 @@ Returns new log entries since the last poll for a filter created with `eth_newFi
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1182,7 +1504,9 @@ Creates a new event filter.
 
 **Returns:** `QUANTITY` — Filter ID
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -1197,8 +1521,13 @@ Creates a new event filter.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -1206,6 +1535,8 @@ Creates a new event filter.
       "result": "0x1"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1217,14 +1548,21 @@ Creates a new block filter.
 
 **Returns:** `QUANTITY` — Filter ID
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
       -d '{"jsonrpc":"2.0","method":"eth_newBlockFilter","params":[],"id":1}'
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -1232,6 +1570,8 @@ Creates a new block filter.
       "result": "0x2"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1243,12 +1583,16 @@ Creates a new pending transaction filter.
 
 **Returns:** `QUANTITY` — Filter ID
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
       -d '{"jsonrpc":"2.0","method":"eth_newPendingTransactionFilter","params":[],"id":1}'
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1264,7 +1608,9 @@ Uninstalls a filter.
 
 **Returns:** `boolean` — `true` if filter was removed
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -1275,6 +1621,8 @@ Uninstalls a filter.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1304,14 +1652,21 @@ Returns a list of addresses owned by the client.
 
 **Returns:** `array` — Array of addresses
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
       -d '{"jsonrpc":"2.0","method":"eth_accounts","params":[],"id":1}'
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -1319,6 +1674,8 @@ Returns a list of addresses owned by the client.
       "result": []
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1336,14 +1693,21 @@ Returns sync status of the node.
   - `currentBlock`: Current block
   - `highestBlock`: Highest known block
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
       -d '{"jsonrpc":"2.0","method":"eth_syncing","params":[],"id":1}'
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -1351,6 +1715,8 @@ Returns sync status of the node.
       "result": false
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1404,14 +1770,21 @@ Returns the network ID.
 
 **Returns:** `string` — Network ID ("50" for mainnet)
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
       -d '{"jsonrpc":"2.0","method":"net_version","params":[],"id":1}'
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -1419,6 +1792,8 @@ Returns the network ID.
       "result": "50"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1430,14 +1805,21 @@ Returns `true` if client is listening for connections.
 
 **Returns:** `boolean`
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
       -d '{"jsonrpc":"2.0","method":"net_listening","params":[],"id":1}'
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -1445,6 +1827,8 @@ Returns `true` if client is listening for connections.
       "result": true
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1456,14 +1840,21 @@ Returns the number of connected peers.
 
 **Returns:** `QUANTITY` — Peer count (hex)
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
       -d '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":1}'
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -1471,6 +1862,8 @@ Returns the number of connected peers.
       "result": "0x19"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1484,14 +1877,21 @@ Returns the current client version.
 
 **Returns:** `string` — Client version string
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
       -d '{"jsonrpc":"2.0","method":"web3_clientVersion","params":[],"id":1}'
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -1499,6 +1899,8 @@ Returns the current client version.
       "result": "XDC/v1.4.6/linux-amd64/go1.21.0"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1514,7 +1916,9 @@ Returns Keccak-256 hash of the given data.
 
 **Returns:** `DATA` — 32-byte hash
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -1525,8 +1929,13 @@ Returns Keccak-256 hash of the given data.
         "id":1
       }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -1534,6 +1943,8 @@ Returns Keccak-256 hash of the given data.
       "result": "0x47173285a8d7341e5e972fc677286384f802f8ef42a5ec5f03bbfa254cb01fad"
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1543,15 +1954,24 @@ Subscribe to real-time events via WebSocket.
 
 ### Connect
 
-=== "JavaScript (Ethers.js)"
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const wsProvider = new ethers.WebSocketProvider('wss://ws.xinfin.network');
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python (web3.py)"
+
+
+<Tabs>
+  <TabItem value="python-web3-py" label="Python (web3.py)">
     ```python
     w3_ws = Web3(Web3.WebsocketProvider('wss://ws.xinfin.network'))
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1559,14 +1979,21 @@ Subscribe to real-time events via WebSocket.
 
 Subscribe to new block headers.
 
-=== "JavaScript (Ethers.js)"
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     wsProvider.on('block', (blockNumber) => {
       console.log('New block:', blockNumber);
     });
     ```
+  </TabItem>
+</Tabs>
 
-=== "cURL (WebSocket)"
+
+
+<Tabs>
+  <TabItem value="curl-websocket" label="cURL (WebSocket)">
     ```bash
     wscat -c wss://ws.xinfin.network -x '{
       "jsonrpc":"2.0",
@@ -1575,8 +2002,13 @@ Subscribe to new block headers.
       "id":1
     }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -1592,6 +2024,8 @@ Subscribe to new block headers.
       }
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1599,7 +2033,9 @@ Subscribe to new block headers.
 
 Subscribe to contract event logs.
 
-=== "JavaScript (Ethers.js)"
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const filter = {
       address: '0xdAC17F958D2ee523a2206206994597C13D831ec7',
@@ -1609,8 +2045,13 @@ Subscribe to contract event logs.
       console.log('Transfer event:', log);
     });
     ```
+  </TabItem>
+</Tabs>
 
-=== "cURL (WebSocket)"
+
+
+<Tabs>
+  <TabItem value="curl-websocket" label="cURL (WebSocket)">
     ```bash
     wscat -c wss://ws.xinfin.network -x '{
       "jsonrpc":"2.0",
@@ -1619,6 +2060,8 @@ Subscribe to contract event logs.
       "id":1
     }'
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1626,14 +2069,21 @@ Subscribe to contract event logs.
 
 Subscribe to pending transaction hashes.
 
-=== "JavaScript (Ethers.js)"
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     wsProvider.on('pending', (txHash) => {
       console.log('Pending tx:', txHash);
     });
     ```
+  </TabItem>
+</Tabs>
 
-=== "cURL (WebSocket)"
+
+
+<Tabs>
+  <TabItem value="curl-websocket" label="cURL (WebSocket)">
     ```bash
     wscat -c wss://ws.xinfin.network -x '{
       "jsonrpc":"2.0",
@@ -1642,6 +2092,8 @@ Subscribe to pending transaction hashes.
       "id":1
     }'
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1657,7 +2109,9 @@ Unsubscribe from a subscription.
 
 **Returns:** `boolean` — `true` if unsubscribed
 
-=== "cURL (WebSocket)"
+
+<Tabs>
+  <TabItem value="curl-websocket" label="cURL (WebSocket)">
     ```bash
     wscat -c wss://ws.xinfin.network -x '{
       "jsonrpc":"2.0",
@@ -1666,8 +2120,13 @@ Unsubscribe from a subscription.
       "id":1
     }'
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     {
       "jsonrpc": "2.0",
@@ -1675,6 +2134,8 @@ Unsubscribe from a subscription.
       "result": true
     }
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
@@ -1764,7 +2225,9 @@ Public RPC endpoints have rate limits to ensure fair usage:
 
 Send multiple requests in a single HTTP call:
 
-=== "cURL"
+
+<Tabs>
+  <TabItem value="curl" label="cURL">
     ```bash
     curl -X POST https://rpc.xinfin.network \
       -H "Content-Type: application/json" \
@@ -1774,8 +2237,13 @@ Send multiple requests in a single HTTP call:
         {"jsonrpc":"2.0","method":"eth_chainId","params":[],"id":3}
       ]'
     ```
+  </TabItem>
+</Tabs>
 
-=== "JavaScript (Ethers.js)"
+
+
+<Tabs>
+  <TabItem value="javascript-ethers-js" label="JavaScript (Ethers.js)">
     ```javascript
     const [blockNumber, gasPrice, chainId] = await Promise.all([
       provider.getBlockNumber(),
@@ -1783,8 +2251,13 @@ Send multiple requests in a single HTTP call:
       provider.getNetwork()
     ]);
     ```
+  </TabItem>
+</Tabs>
 
-=== "Python"
+
+
+<Tabs>
+  <TabItem value="python" label="Python">
     ```python
     batch = [
         {'jsonrpc': '2.0', 'method': 'eth_blockNumber', 'params': [], 'id': 1},
@@ -1792,8 +2265,13 @@ Send multiple requests in a single HTTP call:
     ]
     response = w3.provider.make_request('eth_batch', batch)
     ```
+  </TabItem>
+</Tabs>
 
-=== "Response"
+
+
+<Tabs>
+  <TabItem value="response" label="Response">
     ```json
     [
       {"jsonrpc":"2.0","id":1,"result":"0x5e4b8c3"},
@@ -1801,6 +2279,8 @@ Send multiple requests in a single HTTP call:
       {"jsonrpc":"2.0","id":3,"result":"0x32"}
     ]
     ```
+  </TabItem>
+</Tabs>
 
 ---
 
