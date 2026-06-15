@@ -2,10 +2,11 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useThemeConfig } from '@docusaurus/theme-common';
 import { useColorMode } from '@docusaurus/theme-common';
 import { usePluginData } from '@docusaurus/useGlobalData';
+import { useAllDocsData } from '@docusaurus/plugin-content-docs/client';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import lunr from 'lunr';
+import * as lunr from 'lunr';
 import styles from './styles.module.css';
 
 interface SearchDoc {
@@ -20,11 +21,38 @@ function cleanTitle(title?: string) {
   return title.replace(/[\uFFFD\u001A]/g, '').replace(/\s+/g, ' ').trim();
 }
 
+function idToTitle(id: string) {
+  const last = id.split('/').pop() || id;
+  return last
+    .replace(/[-_]/g, ' ')
+    .replace(/\b\w/g, c => c.toUpperCase())
+    .trim();
+}
+
+function buildDevDocs(allDocs: ReturnType<typeof useAllDocsData>): SearchDoc[] {
+  const out: SearchDoc[] = [];
+  Object.values(allDocs).forEach(plugin => {
+    plugin.versions.forEach(version => {
+      version.docs.forEach(doc => {
+        if (!doc.unlisted) {
+          out.push({
+            title: idToTitle(doc.id),
+            url: doc.path,
+            content: '',
+          });
+        }
+      });
+    });
+  });
+  return out;
+}
+
 export default function Navbar() {
   const { navbar } = useThemeConfig();
   const { colorMode, setColorMode } = useColorMode();
   const { siteConfig } = useDocusaurusContext();
   const pluginData = usePluginData('docusaurus-lunr-search') as { fileNames?: { searchDoc?: string; lunrIndex?: string } } | undefined;
+  const allDocs = useAllDocsData();
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchDoc[]>([]);
@@ -32,53 +60,76 @@ export default function Navbar() {
   const [docs, setDocs] = useState<SearchDoc[]>([]);
   const [index, setIndex] = useState<lunr.Index | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const [isDevFallback, setIsDevFallback] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const baseUrl = siteConfig?.baseUrl || '/';
-  const searchDocFile = pluginData?.fileNames?.searchDoc || 'search-doc.json';
-  const lunrIndexFile = pluginData?.fileNames?.lunrIndex || 'lunr-index.json';
-  const searchDocUrl = useBaseUrl(`/${searchDocFile}`);
-  const lunrIndexUrl = useBaseUrl(`/${lunrIndexFile}`);
+  const searchDocFile = pluginData?.fileNames?.searchDoc;
+  const lunrIndexFile = pluginData?.fileNames?.lunrIndex;
 
   useEffect(() => {
+    let cancelled = false;
     setLoading(true);
-    setError(false);
-    Promise.all([
-      fetch(searchDocUrl).then(r => {
-        if (!r.ok) throw new Error(`search-doc status ${r.status}`);
-        return r.json();
-      }),
-      fetch(lunrIndexUrl).then(r => {
-        if (!r.ok) throw new Error(`lunr-index status ${r.status}`);
-        return r.json();
-      }),
-    ])
-      .then(([docData, idxData]) => {
-        const raw = Array.isArray(docData) ? docData : docData?.searchDocs ?? [];
-        const normalized = raw
-          .filter((doc: SearchDoc) => doc && (doc.url || doc.title || doc.pageTitle))
-          .map((doc: SearchDoc) => ({
-            ...doc,
-            title: cleanTitle(doc.title || doc.pageTitle),
-            content: doc.content || '',
-          }));
-        setDocs(normalized);
+    setIsDevFallback(false);
+
+    async function load() {
+      const candidates = [
+        { searchDoc: 'search-doc.json', lunrIndex: 'lunr-index.json' },
+        ...(searchDocFile && lunrIndexFile
+          ? [{ searchDoc: searchDocFile, lunrIndex: lunrIndexFile }]
+          : []),
+      ];
+
+      let lastErr: Error | undefined;
+      for (const names of candidates) {
         try {
-          setIndex(lunr.Index.load(idxData));
-        } catch {
-          setIndex(null);
+          const [searchRes, indexRes] = await Promise.all([
+            fetch(`${baseUrl}${names.searchDoc}`.replace(/\/{2,}/g, '/')),
+            fetch(`${baseUrl}${names.lunrIndex}`.replace(/\/{2,}/g, '/')),
+          ]);
+          if (!searchRes.ok || !indexRes.ok) {
+            throw new Error(`status ${searchRes.status}/${indexRes.status}`);
+          }
+          const docData = await searchRes.json();
+          const idxData = await indexRes.json();
+          const raw = Array.isArray(docData) ? docData : docData?.searchDocs ?? [];
+          const normalized = raw
+            .filter((doc: SearchDoc) => doc && (doc.url || doc.title || doc.pageTitle))
+            .map((doc: SearchDoc) => ({
+              ...doc,
+              title: cleanTitle(doc.title || doc.pageTitle),
+              content: doc.content || '',
+            }));
+          if (!cancelled) {
+            setDocs(normalized);
+            try {
+              setIndex(lunr.Index.load(idxData));
+            } catch (e) {
+              console.warn('[XDC Search] lunr.Index.load failed, using substring fallback', e);
+              setIndex(null);
+            }
+            setLoading(false);
+          }
+          return;
+        } catch (e) {
+          lastErr = e as Error;
+          console.warn(`[XDC Search] failed to load ${names.searchDoc}/${names.lunrIndex}:`, e);
         }
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.error('[XDC Search] failed to load search index:', err);
-        setDocs([]);
+      }
+
+      console.warn('[XDC Search] using dev fallback (title-only search)');
+      const devDocs = buildDevDocs(allDocs);
+      if (!cancelled) {
+        setDocs(devDocs);
         setIndex(null);
-        setError(true);
+        setIsDevFallback(true);
         setLoading(false);
-      });
-  }, [searchDocUrl, lunrIndexUrl]);
+      }
+    }
+
+    load();
+    return () => { cancelled = true; };
+  }, [baseUrl, searchDocFile, lunrIndexFile, allDocs]);
 
   useEffect(() => {
     const q = query.trim();
@@ -288,13 +339,11 @@ export default function Navbar() {
               <kbd className={styles.searchEsc}>Esc</kbd>
             </div>
             <div className={styles.searchResults}>
-              {error ? (
-                <p className={styles.searchPlaceholder}>Unable to load search index. Please try again later.</p>
-              ) : loading ? (
+              {loading ? (
                 <p className={styles.searchPlaceholder}>Loading search index...</p>
               ) : results.length === 0 ? (
                 <p className={styles.searchPlaceholder}>
-                  {query.trim() ? 'No results found' : 'Type to search...'}
+                  {query.trim() ? 'No results found' : isDevFallback ? 'Type to search titles (full search available in production build)' : 'Type to search...'}
                 </p>
               ) : (
                 <div className={styles.searchResultsList}>

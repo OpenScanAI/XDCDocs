@@ -4,9 +4,9 @@ XDC Subnet is a scaling solution that enables organizations to deploy dedicated,
 
 ## In this section
 
-- [Overview](./overview)
-- [Design and Architecture](./design-architecture)
-- [Components](./components)
-- [Deployment and Usage](./install_guide/launch_subnet)
-- [Resources](./resources/repos)
-- [Contact](./contact)
+- [Overview](./overview.md)
+- [Design and Architecture](./design-architecture.md)
+- [Components](./components.md)
+- [Deployment and Usage](./install_guide/launch_subnet.md)
+- [Resources](./resources/repos.md)
+- [Contact](./contact.md)
