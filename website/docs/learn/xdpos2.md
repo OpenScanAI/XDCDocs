@@ -1,3 +1,7 @@
+---
+title: XDPoS 2.0
+---
+
 # XDPoS 2.0
 
 XDPoS 2.0 is the latest consensus upgrade for the XDC Network.

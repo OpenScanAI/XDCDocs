@@ -1,3 +1,7 @@
+---
+title: Private Subnets for Enterprise
+---
+
 # Private Subnets for Enterprise
 
 XDC Private Subnets enable enterprises to deploy dedicated, application-specific blockchains while maintaining interoperability with the XDC mainnet.

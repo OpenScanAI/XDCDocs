@@ -1,6 +1,6 @@
 ---
-title: Incident Response Runbooks for Node Operators
-description: Step-by-step runbooks for diagnosing and resolving common XDC node failures, network issues, and security incidents.
+title: "Incident Response Runbooks for Node Operators
+description: Step-by-step runbooks for diagnosing and resolving common XDC node failures, network issues, and security incidents."
 ---
 
 # Incident Response Runbooks for Node Operators

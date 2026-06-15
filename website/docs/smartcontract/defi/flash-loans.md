@@ -1,6 +1,6 @@
 ---
-title: Flash Loans — Arbitrage, Liquidation, and Advanced DeFi Strategies on XDC
-description: Flash loan guide for XDC — Aave integration, arbitrage bots, collateral swaps, and liquidation strategies.
+title: "Flash Loans — Arbitrage, Liquidation, and Advanced DeFi Strategies on XDC
+description: Flash loan guide for XDC — Aave integration, arbitrage bots, collateral swaps, and liquidation strategies."
 ---
 
 # Flash Loans

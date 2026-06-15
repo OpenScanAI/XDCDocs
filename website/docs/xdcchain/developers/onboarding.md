@@ -1,6 +1,6 @@
 ---
-title: Developer Onboarding — Start Building on XDC
-description: Unified developer onboarding portal for XDC Network. Wallet setup, testnet XDC, RPC configuration, and framework setup in one place.
+title: "Developer Onboarding — Start Building on XDC
+description: Unified developer onboarding portal for XDC Network. Wallet setup, testnet XDC, RPC configuration, and framework setup in one place."
 ---
 
 Difficulty: Beginner | Time: ~10 minutes | Tools: MetaMask, Node.js 18+

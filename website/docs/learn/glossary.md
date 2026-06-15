@@ -1,3 +1,7 @@
+---
+title: Glossary
+---
+
 # Glossary
 
 A comprehensive glossary of terms used in XDC Network documentation.

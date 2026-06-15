@@ -1,6 +1,6 @@
 ---
-title: Testing Smart Contracts
-description: Write and run unit tests for XDC smart contracts using Hardhat and Foundry. Covers test structure, coverage, and best practices.
+title: "Testing Smart Contracts
+description: Write and run unit tests for XDC smart contracts using Hardhat and Foundry. Covers test structure, coverage, and best practices."
 ---
 
 Difficulty: Intermediate | Time: ~25 minutes | Tools: Hardhat/Foundry, Chai, Forge

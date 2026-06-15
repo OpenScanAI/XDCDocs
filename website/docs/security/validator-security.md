@@ -1,3 +1,7 @@
+---
+title: Validator Security
+---
+
 # Validator Security
 
 Validator nodes are the backbone of the XDC Network. This guide covers comprehensive security hardening for XDC masternodes and standby nodes, ensuring network integrity and protecting staked assets.

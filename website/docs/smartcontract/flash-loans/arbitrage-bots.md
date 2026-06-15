@@ -1,6 +1,6 @@
 ---
-title: Arbitrage Bots — Build Profitable Trading Bots on XDC
-description: Arbitrage bot guide for XDC — price monitoring, execution strategies, and automation.
+title: "Arbitrage Bots — Build Profitable Trading Bots on XDC
+description: Arbitrage bot guide for XDC — price monitoring, execution strategies, and automation."
 ---
 
 # Arbitrage Bots

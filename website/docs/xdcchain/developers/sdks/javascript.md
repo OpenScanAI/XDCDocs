@@ -1,6 +1,6 @@
 ---
-title: JavaScript & TypeScript SDK Guide
-description: Complete guide to building dApps on XDC using web3.js, ethers.js, and React with XDC-specific configurations and copy-pasteable code.
+title: "JavaScript & TypeScript SDK Guide
+description: Complete guide to building dApps on XDC using web3.js, ethers.js, and React with XDC-specific configurations and copy-pasteable code."
 ---
 
 import Tabs from '@theme/Tabs';

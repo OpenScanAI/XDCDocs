@@ -1,6 +1,6 @@
 ---
-title: Validator Handbook — Complete Setup Guide
-description: Comprehensive guide for running an XDC Network validator node. Hardware requirements, installation, key management, staking, monitoring, and troubleshooting.
+title: "Validator Handbook — Complete Setup Guide
+description: Comprehensive guide for running an XDC Network validator node. Hardware requirements, installation, key management, staking, monitoring, and troubleshooting."
 ---
 
 # Validator Handbook: Complete Setup Guide

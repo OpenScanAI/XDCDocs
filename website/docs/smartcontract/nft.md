@@ -1,6 +1,6 @@
 ---
-title: NFT Tutorial — Create, Deploy, and Manage XRC721 Tokens on XDC
-description: Complete NFT tutorial for XDC — create XRC721 tokens with OpenZeppelin, upload metadata to IPFS, deploy to Apothem Testnet, verify on XDCScan, and integrate with marketplaces.
+title: "NFT Tutorial — Create, Deploy, and Manage XRC721 Tokens on XDC
+description: Complete NFT tutorial for XDC — create XRC721 tokens with OpenZeppelin, upload metadata to IPFS, deploy to Apothem Testnet, verify on XDCScan, and integrate with marketplaces."
 ---
 
 Difficulty: Intermediate | Time: ~30 minutes | Tools: Hardhat/Foundry, OpenZeppelin, IPFS, MetaMask

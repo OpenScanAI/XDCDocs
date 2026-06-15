@@ -1,6 +1,6 @@
 ---
-title: IPFS Integration Guide — Decentralized Storage for XDC dApps and NFTs
-description: Complete IPFS guide for XDC — Pinata setup, NFT metadata storage, dApp asset hosting, cost comparison, and performance benchmarks.
+title: "IPFS Integration Guide — Decentralized Storage for XDC dApps and NFTs
+description: Complete IPFS guide for XDC — Pinata setup, NFT metadata storage, dApp asset hosting, cost comparison, and performance benchmarks."
 ---
 
 Difficulty: Beginner | Time: ~20 minutes | Tools: Pinata, NFT.Storage, IPFS CLI

@@ -1,6 +1,6 @@
 ---
-title: Node Backup, Recovery, and Failover
-description: Comprehensive backup strategies, disaster recovery procedures, and high-availability failover configurations for XDC masternodes, standby nodes, and full nodes.
+title: "Node Backup, Recovery, and Failover
+description: Comprehensive backup strategies, disaster recovery procedures, and high-availability failover configurations for XDC masternodes, standby nodes, and full nodes."
 ---
 
 # Node Backup, Recovery, and Failover

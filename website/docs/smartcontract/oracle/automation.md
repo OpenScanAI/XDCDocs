@@ -1,6 +1,6 @@
 ---
-title: Automation — Chainlink Keepers and Scheduled Tasks on XDC
-description: Chainlink Keepers integration for XDC — automate smart contract execution with scheduled and conditional triggers.
+title: "Automation — Chainlink Keepers and Scheduled Tasks on XDC
+description: Chainlink Keepers integration for XDC — automate smart contract execution with scheduled and conditional triggers."
 ---
 
 # Automation (Keepers)

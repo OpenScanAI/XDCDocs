@@ -1,3 +1,7 @@
+---
+title: Blockchain Basics
+---
+
 # Blockchain Basics
 
 This guide introduces fundamental blockchain concepts for newcomers. If you're already familiar with blockchain technology, skip to [XDC Architecture](xdc-architecture.md).

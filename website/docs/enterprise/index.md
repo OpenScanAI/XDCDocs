@@ -1,3 +1,7 @@
+---
+title: Enterprise Solutions
+---
+
 # Enterprise Solutions
 
 XDC Network provides enterprise-grade blockchain infrastructure designed specifically for institutional adoption, trade finance, and real-world asset tokenization.

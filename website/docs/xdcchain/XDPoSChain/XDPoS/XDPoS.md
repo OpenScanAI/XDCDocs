@@ -1,3 +1,7 @@
+---
+title: Module XDPoS
+---
+
 
 # Module XDPoS
 

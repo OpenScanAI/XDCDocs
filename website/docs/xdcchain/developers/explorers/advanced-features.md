@@ -1,3 +1,7 @@
+---
+title: Advanced Features
+---
+
 ## Advanced Features
 
 ### Event Log Decoding

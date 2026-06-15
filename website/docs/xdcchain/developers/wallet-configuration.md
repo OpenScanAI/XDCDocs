@@ -1,6 +1,6 @@
 ---
-title: Wallet Configuration — XDC Network
-description: Step-by-step wallet setup guides for MetaMask, Trust Wallet, Ledger, Trezor, TokenPocket, and XDCPay on XDC Network.
+title: "Wallet Configuration — XDC Network
+description: Step-by-step wallet setup guides for MetaMask, Trust Wallet, Ledger, Trezor, TokenPocket, and XDCPay on XDC Network."
 ---
 
 # Wallet Configuration

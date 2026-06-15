@@ -1,3 +1,7 @@
+---
+title: Real-World Asset (RWA) Tokenization
+---
+
 # Real-World Asset (RWA) Tokenization
 
 XDC Network provides the infrastructure for tokenizing real-world assets, enabling fractional ownership, increased liquidity, and 24/7 trading of traditionally illiquid assets.

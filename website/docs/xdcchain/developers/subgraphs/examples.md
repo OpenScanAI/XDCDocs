@@ -1,3 +1,7 @@
+---
+title: "Good: Minimal fields"
+---
+
 ## Performance Optimization
 
 ### Indexing Optimization

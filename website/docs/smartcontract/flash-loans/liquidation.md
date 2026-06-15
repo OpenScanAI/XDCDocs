@@ -1,6 +1,6 @@
 ---
-title: Liquidation Strategies — Automated Liquidation Tools on XDC
-description: Liquidation guide for XDC — flash loan liquidation, self-liquidation, and monitoring tools.
+title: "Liquidation Strategies — Automated Liquidation Tools on XDC
+description: Liquidation guide for XDC — flash loan liquidation, self-liquidation, and monitoring tools."
 ---
 
 # Liquidation Strategies

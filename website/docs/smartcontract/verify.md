@@ -1,6 +1,6 @@
 ---
-title: Verify Smart Contracts
-description: Verify smart contract source code on XDCScan automatically with Hardhat/Foundry or manually through the web interface.
+title: "Verify Smart Contracts
+description: Verify smart contract source code on XDCScan automatically with Hardhat/Foundry or manually through the web interface."
 ---
 
 Difficulty: Beginner | Time: ~5 minutes | Tools: Hardhat / Foundry / Browser

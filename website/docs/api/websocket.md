@@ -1,6 +1,6 @@
 ---
-title: WebSocket API — Real-Time Event Subscriptions
-description: Complete WebSocket API reference for XDC Network. Connection setup, subscription methods, event filtering, reconnection handling, and production patterns for real-time dApps.
+title: "WebSocket API — Real-Time Event Subscriptions
+description: Complete WebSocket API reference for XDC Network. Connection setup, subscription methods, event filtering, reconnection handling, and production patterns for real-time dApps."
 ---
 
 # WebSocket API

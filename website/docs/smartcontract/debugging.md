@@ -1,6 +1,6 @@
 ---
-title: Smart Contract Debugging
-description: Debug XDC smart contracts using Remix, Hardhat console.log, Tenderly, and transaction tracing. Covers common errors, gas analysis, and state inspection.
+title: "Smart Contract Debugging
+description: Debug XDC smart contracts using Remix, Hardhat console.log, Tenderly, and transaction tracing. Covers common errors, gas analysis, and state inspection."
 ---
 
 Difficulty: Intermediate | Time: ~20 minutes | Tools: Remix, Hardhat, Tenderly, cast

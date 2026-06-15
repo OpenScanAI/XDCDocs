@@ -1,6 +1,6 @@
 ---
-title: Collateral Swaps — Change Collateral Without Closing Position on XDC
-description: Collateral swap guide for XDC — flash loan collateral swaps, refinancing, and debt management.
+title: "Collateral Swaps — Change Collateral Without Closing Position on XDC
+description: Collateral swap guide for XDC — flash loan collateral swaps, refinancing, and debt management."
 ---
 
 # Collateral Swaps

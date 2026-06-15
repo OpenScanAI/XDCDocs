@@ -1,3 +1,7 @@
+---
+title: Contract Verification
+---
+
 ## Contract Verification
 
 Verifying smart contract source code on the explorer is essential for transparency and user trust. Verified contracts display readable source code, ABI, and enable direct interaction through the explorer interface.

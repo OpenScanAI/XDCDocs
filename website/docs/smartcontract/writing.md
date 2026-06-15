@@ -1,6 +1,6 @@
 ---
-title: Writing Your First Contract
-description: Write, compile, and understand a Solidity smart contract on XDC. Covers Solidity basics, XDC-specific considerations, and the Counter example.
+title: "Writing Your First Contract
+description: Write, compile, and understand a Solidity smart contract on XDC. Covers Solidity basics, XDC-specific considerations, and the Counter example."
 ---
 
 import Tabs from '@theme/Tabs';

@@ -1,3 +1,7 @@
+---
+title: Module rpc
+---
+
 
 # Module rpc
 

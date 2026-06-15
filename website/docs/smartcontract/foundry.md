@@ -1,6 +1,6 @@
 ---
-title: Deploy and Verify with Foundry
-description: Complete Foundry guide for XDC — forge init, config, compile, deploy to Apothem Testnet, verify on XDCScan, and cast interaction. Copy-paste ready.
+title: "Deploy and Verify with Foundry
+description: Complete Foundry guide for XDC — forge init, config, compile, deploy to Apothem Testnet, verify on XDCScan, and cast interaction. Copy-paste ready."
 ---
 
 Difficulty: Beginner | Time: ~15 minutes | Tools: Rust toolchain, Foundry, MetaMask

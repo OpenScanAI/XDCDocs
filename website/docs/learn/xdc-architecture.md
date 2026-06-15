@@ -1,3 +1,7 @@
+---
+title: XDC Network Architecture
+---
+
 # XDC Network Architecture
 
 The XDC Network is a **Layer-1**, **EVM-compatible hybrid blockchain** architecture designed to support both public decentralization and private enterprise requirements.

@@ -1,6 +1,6 @@
 ---
-title: Cross-Chain Messaging — CCIP and Inter-Chain Communication on XDC
-description: Chainlink CCIP integration for XDC — cross-chain token transfers, messaging, and interoperability.
+title: "Cross-Chain Messaging — CCIP and Inter-Chain Communication on XDC
+description: Chainlink CCIP integration for XDC — cross-chain token transfers, messaging, and interoperability."
 ---
 
 # Cross-Chain Messaging

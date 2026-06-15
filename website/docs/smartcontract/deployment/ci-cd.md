@@ -1,6 +1,6 @@
 ---
-title: CI/CD Pipelines for Smart Contracts
-description: Automated testing, deployment, and verification pipelines for XDC smart contracts using GitHub Actions, GitLab CI, and Jenkins.
+title: "CI/CD Pipelines for Smart Contracts
+description: Automated testing, deployment, and verification pipelines for XDC smart contracts using GitHub Actions, GitLab CI, and Jenkins."
 ---
 
 Difficulty: Intermediate | Time: ~30 minutes | Tools: GitHub Actions, GitLab CI, Jenkins

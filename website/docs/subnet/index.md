@@ -1,3 +1,7 @@
+---
+title: XDC Subnet
+---
+
 # XDC Subnet
 
 XDC Subnet is a scaling solution that enables organizations to deploy dedicated, customizable blockchain networks while maintaining connectivity to the XDC mainnet.

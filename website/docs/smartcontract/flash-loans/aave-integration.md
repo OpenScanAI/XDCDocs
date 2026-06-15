@@ -1,6 +1,6 @@
 ---
-title: Aave Integration — Flash Loan Contracts on XDC
-description: Aave flash loan integration for XDC — receiver interface, repayment logic, and implementation examples.
+title: "Aave Integration — Flash Loan Contracts on XDC
+description: Aave flash loan integration for XDC — receiver interface, repayment logic, and implementation examples."
 ---
 
 # Aave Integration

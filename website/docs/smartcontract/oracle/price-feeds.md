@@ -1,6 +1,6 @@
 ---
-title: Price Feeds — Chainlink, Band, API3, Pyth on XDC
-description: Price feed integration guide for XDC — Chainlink, Band Protocol, API3, Pyth Network, and multi-oracle aggregation.
+title: "Price Feeds — Chainlink, Band, API3, Pyth on XDC
+description: Price feed integration guide for XDC — Chainlink, Band Protocol, API3, Pyth Network, and multi-oracle aggregation."
 ---
 
 # Price Feeds

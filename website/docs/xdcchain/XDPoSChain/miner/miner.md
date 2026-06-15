@@ -1,3 +1,7 @@
+---
+title: Module miner
+---
+
 
 # Module miner
 

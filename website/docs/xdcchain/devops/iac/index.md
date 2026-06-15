@@ -1,6 +1,6 @@
 ---
-title: Infrastructure as Code for XDC Nodes
-description: Terraform, Pulumi, CloudFormation, and Ansible examples for deploying XDC node infrastructure on AWS, GCP, and Azure.
+title: "Infrastructure as Code for XDC Nodes
+description: Terraform, Pulumi, CloudFormation, and Ansible examples for deploying XDC node infrastructure on AWS, GCP, and Azure."
 ---
 
 # Infrastructure as Code for XDC Nodes

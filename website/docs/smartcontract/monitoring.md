@@ -1,6 +1,6 @@
 ---
-title: Monitor Smart Contracts
-description: Monitor XDC smart contract events, transactions, and state changes using Web3.js, Ethers.js, and block explorers.
+title: "Monitor Smart Contracts
+description: Monitor XDC smart contract events, transactions, and state changes using Web3.js, Ethers.js, and block explorers."
 ---
 
 Difficulty: Intermediate | Time: ~20 minutes | Tools: Node.js, Web3.js / Ethers.js

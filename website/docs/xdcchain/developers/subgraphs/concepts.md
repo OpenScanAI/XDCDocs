@@ -1,3 +1,7 @@
+---
+title: Concepts
+---
+
 ## Subgraph Concepts
 
 ### GraphQL Schema Design

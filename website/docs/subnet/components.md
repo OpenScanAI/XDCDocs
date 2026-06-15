@@ -1,3 +1,7 @@
+---
+title: Components
+---
+
 # Components
 
 XDC Subnet is composed of several specialized components that work together to provide a secure, scalable, and interoperable subnet environment.

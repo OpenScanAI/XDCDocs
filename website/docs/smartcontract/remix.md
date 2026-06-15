@@ -1,6 +1,6 @@
 ---
-title: Deploy and Verify with Remix
-description: Complete Remix IDE guide for XDC — write, compile, deploy to Apothem Testnet via MetaMask, and verify on XDCScan. Browser-only, no local setup.
+title: "Deploy and Verify with Remix
+description: Complete Remix IDE guide for XDC — write, compile, deploy to Apothem Testnet via MetaMask, and verify on XDCScan. Browser-only, no local setup."
 ---
 
 Difficulty: Beginner | Time: ~10 minutes | Tools: Browser, MetaMask, Remix IDE

@@ -1,6 +1,6 @@
 ---
-title: JSON-RPC API Reference
-description: Complete reference for XDC Network JSON-RPC methods. Parameters, returns, examples in curl, JavaScript, and Python.
+title: "JSON-RPC API Reference
+description: Complete reference for XDC Network JSON-RPC methods. Parameters, returns, examples in curl, JavaScript, and Python."
 ---
 
 import Tabs from '@theme/Tabs';

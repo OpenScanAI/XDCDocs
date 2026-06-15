@@ -1,6 +1,6 @@
 ---
-title: Soulbound Token (SBT) Documentation — Non-Transferable Credentials on XDC
-description: Complete SBT guide for XDC — EIP-5192 implementation, credential issuance, identity systems, reputation protocols, and use cases.
+title: "Soulbound Token (SBT) Documentation — Non-Transferable Credentials on XDC
+description: Complete SBT guide for XDC — EIP-5192 implementation, credential issuance, identity systems, reputation protocols, and use cases."
 ---
 
 Difficulty: Advanced | Time: ~25 minutes | Tools: Hardhat/Foundry, OpenZeppelin, IPFS

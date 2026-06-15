@@ -1,6 +1,6 @@
 ---
-title: VRF — Verifiable Randomness on XDC
-description: Chainlink VRF integration for XDC — secure randomness for gaming, NFTs, and fair selection.
+title: "VRF — Verifiable Randomness on XDC
+description: Chainlink VRF integration for XDC — secure randomness for gaming, NFTs, and fair selection."
 ---
 
 # VRF (Verifiable Randomness)

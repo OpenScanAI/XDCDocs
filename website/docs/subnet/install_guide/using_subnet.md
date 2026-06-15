@@ -1,3 +1,7 @@
+---
+title: Using the Subnet
+---
+
 # Using the Subnet
 
 This guide covers how to use an XDC Subnet after deployment.

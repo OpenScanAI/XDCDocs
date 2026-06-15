@@ -1,3 +1,7 @@
+---
+title: API Error Codes
+---
+
 # API Error Codes
 
 This page lists common error codes returned by the XDC JSON-RPC and WebSocket APIs, along with their meanings and troubleshooting steps.

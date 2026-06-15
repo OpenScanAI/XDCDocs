@@ -1,6 +1,6 @@
 ---
-title: Frontend Framework Integration — React, Vue, Angular on XDC
-description: Frontend integration guide for XDC — React with wagmi/viem, Vue with Web3.js, Angular with services, and state management.
+title: "Frontend Framework Integration — React, Vue, Angular on XDC
+description: Frontend integration guide for XDC — React with wagmi/viem, Vue with Web3.js, Angular with services, and state management."
 ---
 
 # Frontend Framework Integration

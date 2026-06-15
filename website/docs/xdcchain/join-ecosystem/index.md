@@ -1,3 +1,7 @@
+---
+title: XDC Ecosystem
+---
+
 # XDC Ecosystem
 
 XDC token lies at the heart of XDC Network, and its transformative capabilities are truly awe-inspiring. As a versatile settlement mechanism, XDC fuels the entire ecosystem, enabling lightning-fast and cost-effective transactions while revolutionizing the way DApps function.

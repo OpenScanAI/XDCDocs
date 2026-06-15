@@ -1,6 +1,6 @@
 ---
-title: DeFi Security — Audit Checklist, Vulnerabilities, and Testing on XDC
-description: DeFi security guide for XDC — audit checklist, common vulnerabilities, testing frameworks, and regulatory considerations.
+title: "DeFi Security — Audit Checklist, Vulnerabilities, and Testing on XDC
+description: DeFi security guide for XDC — audit checklist, common vulnerabilities, testing frameworks, and regulatory considerations."
 ---
 
 # DeFi Security

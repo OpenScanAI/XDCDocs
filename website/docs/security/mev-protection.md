@@ -1,3 +1,7 @@
+---
+title: "MEV Protection: Front-Running and Sandwich Attack Mitigation on XDC"
+---
+
 # MEV Protection: Front-Running and Sandwich Attack Mitigation on XDC
 
 Maximal Extractable Value (MEV) represents the profit extractable by manipulating transaction ordering within a block. While traditionally associated with Ethereum, MEV exists on any blockchain with decentralized exchange activity, including XDC Network. This guide provides comprehensive documentation on MEV concepts, attack vectors, protection strategies, and implementation patterns specifically for the XDC ecosystem.

@@ -1,6 +1,6 @@
 ---
-title: DAO Development on XDC
-description: Comprehensive guide for building Decentralized Autonomous Organizations (DAOs) on XDC Network including governance tokens, voting mechanisms, treasury management, and security best practices.
+title: "DAO Development on XDC
+description: Comprehensive guide for building Decentralized Autonomous Organizations (DAOs) on XDC Network including governance tokens, voting mechanisms, treasury management, and security best practices."
 ---
 
 # DAO Development on XDC

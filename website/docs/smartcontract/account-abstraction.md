@@ -1,6 +1,6 @@
 ---
-title: Account Abstraction (ERC-4337) on XDC
-description: Complete guide to ERC-4337 account abstraction on XDC Network. Smart accounts, UserOperations, paymasters, bundlers, and gasless transactions with production-ready code.
+title: "Account Abstraction (ERC-4337) on XDC
+description: Complete guide to ERC-4337 account abstraction on XDC Network. Smart accounts, UserOperations, paymasters, bundlers, and gasless transactions with production-ready code."
 ---
 
 # Account Abstraction (ERC-4337) on XDC

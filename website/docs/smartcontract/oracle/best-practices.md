@@ -1,6 +1,6 @@
 ---
-title: Oracle Best Practices — Security and Reliability on XDC
-description: Oracle best practices for XDC — stale price handling, circuit breakers, multi-oracle aggregation, and security considerations.
+title: "Oracle Best Practices — Security and Reliability on XDC
+description: Oracle best practices for XDC — stale price handling, circuit breakers, multi-oracle aggregation, and security considerations."
 ---
 
 # Oracle Best Practices

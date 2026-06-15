@@ -1,3 +1,7 @@
+---
+title: Module debug
+---
+
 # Module debug
 
 The `debug` API gives you access to several non-standard RPC methods, which will allow you to inspect, debug and set certain debugging flags during runtime.

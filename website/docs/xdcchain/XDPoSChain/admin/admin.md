@@ -1,3 +1,7 @@
+---
+title: Module admin
+---
+
 # Module admin
 
 The `admin` API gives you access to several non-standard RPC methods, which will allow you to have a fine grained control over your Geth instance, including but not limited to network peer and RPC endpoint management.

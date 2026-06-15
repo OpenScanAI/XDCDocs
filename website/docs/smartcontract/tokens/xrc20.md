@@ -1,6 +1,6 @@
 ---
-title: XRC20 Token Standard — Fungible Tokens on XDC
-description: Complete guide to creating, deploying, and managing XRC20 tokens on XDC Network. Includes Solidity code, OpenZeppelin integration, deployment scripts, and verification.
+title: "XRC20 Token Standard — Fungible Tokens on XDC
+description: Complete guide to creating, deploying, and managing XRC20 tokens on XDC Network. Includes Solidity code, OpenZeppelin integration, deployment scripts, and verification."
 ---
 
 # XRC20 Token Standard

@@ -1,6 +1,6 @@
 ---
-title: Smart Contract Development on XDC
-description: Complete developer lifecycle for XDC smart contracts — from environment setup to mainnet deployment. EVM-compatible, 2-second finality, enterprise-ready.
+title: "Smart Contract Development on XDC
+description: Complete developer lifecycle for XDC smart contracts — from environment setup to mainnet deployment. EVM-compatible, 2-second finality, enterprise-ready."
 ---
 
 import Tabs from '@theme/Tabs';

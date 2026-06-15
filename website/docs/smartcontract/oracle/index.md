@@ -1,5 +1,5 @@
 ---
-title: Oracle Integration Guide — Overview
+title: "Oracle Integration Guide — Overview
 description: Overview of oracle integration on XDC — Chainlink, Band, API3, Pyth, and custom oracles.
 related_pages:
   - ./oracle/price-feeds.md
@@ -7,7 +7,7 @@ related_pages:
   - ./oracle/automation.md
   - ./oracle/cross-chain.md
   - ./oracle/custom-oracles.md
-  - ./oracle/best-practices.md
+  - ./oracle/best-practices.md"
 ---
 
 # Oracle Integration Guide — Overview

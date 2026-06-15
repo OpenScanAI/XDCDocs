@@ -1,3 +1,7 @@
+---
+title: Learn XDC Network
+---
+
 # Learn XDC Network
 
 Welcome to the XDC Network learning center! Whether you're new to blockchain or an experienced developer, this section will help you understand XDC Network's technology and capabilities.

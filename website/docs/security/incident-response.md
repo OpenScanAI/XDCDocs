@@ -1,3 +1,7 @@
+---
+title: Incident Response
+---
+
 # Incident Response
 
 This guide outlines the incident response process for security events affecting the XDC Network.

@@ -1,5 +1,5 @@
 ---
-title: Deployment & Verification 
+title: "Deployment & Verification"
 ---
 
 ## Deployment & Verification on the XDC Network

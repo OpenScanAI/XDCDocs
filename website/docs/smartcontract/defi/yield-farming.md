@@ -1,6 +1,6 @@
 ---
-title: Yield Farming — MasterChef, Strategies, and Aggregation on XDC
-description: Yield farming guide for XDC — MasterChef contracts, farming strategies, and yield aggregation.
+title: "Yield Farming — MasterChef, Strategies, and Aggregation on XDC
+description: Yield farming guide for XDC — MasterChef contracts, farming strategies, and yield aggregation."
 ---
 
 # Yield Farming

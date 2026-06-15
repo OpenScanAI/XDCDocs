@@ -1,3 +1,7 @@
+---
+title: The Graph Subgraph Development Guide for XDC
+---
+
 # The Graph Subgraph Development Guide for XDC
 
 Subgraphs are open APIs that extract, process, and index blockchain data, making it queryable via GraphQL. For XDC developers, subgraphs eliminate the need for complex direct RPC indexing, enabling efficient data retrieval for decentralized applications at scale.

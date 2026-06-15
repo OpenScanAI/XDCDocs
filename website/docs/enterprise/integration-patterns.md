@@ -1,6 +1,6 @@
 ---
-title: Enterprise Integration Patterns
-description: Architecture patterns for integrating XDC Network with enterprise systems. API integration, event streaming, legacy connectivity, and cloud deployment options.
+title: "Enterprise Integration Patterns
+description: Architecture patterns for integrating XDC Network with enterprise systems. API integration, event streaming, legacy connectivity, and cloud deployment options."
 ---
 
 # Enterprise Integration Patterns

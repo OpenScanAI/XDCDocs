@@ -1,3 +1,7 @@
+---
+title: Performance
+---
+
 ## Example Subgraphs
 
 ### XRC20 Token Tracker

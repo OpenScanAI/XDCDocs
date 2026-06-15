@@ -1,11 +1,11 @@
 ---
-title: XDC Block Explorer Guide
+title: "XDC Block Explorer Guide
 related_pages:
   - ./explorers/basic-usage.md
   - ./explorers/contract-verification.md
   - ./explorers/api.md
   - ./explorers/advanced-features.md
-  - ./explorers/best-practices.md
+  - ./explorers/best-practices.md"
 ---
 
 # XDC Block Explorer Guide

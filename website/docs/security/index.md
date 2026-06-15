@@ -1,3 +1,7 @@
+---
+title: Security
+---
+
 # Security
 
 Security is foundational to the XDC Network. This section provides guidance for developers, validators, enterprises, and security researchers on securing smart contracts, nodes, keys, and operations on XDC.

@@ -1,3 +1,7 @@
+---
+title: Trade Finance on XDC Network
+---
+
 # Trade Finance on XDC Network
 
 XDC Network is specifically designed to revolutionize the $17 trillion global trade finance industry by enabling the digitization and tokenization of trade finance instruments.

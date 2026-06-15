@@ -1,3 +1,7 @@
+---
+title: Staking Rewards
+---
+
 # Staking Rewards
 
 This page describes XDC Network staking economics and reward distribution.

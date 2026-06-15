@@ -1,6 +1,6 @@
 ---
-title: Multisig Wallets on XDC
-description: Complete guide to creating and using multi-signature wallets on XDC Network. Setup, transaction flows, recovery, and security best practices for teams and DAOs.
+title: "Multisig Wallets on XDC
+description: Complete guide to creating and using multi-signature wallets on XDC Network. Setup, transaction flows, recovery, and security best practices for teams and DAOs."
 ---
 
 # Multisig Wallets on XDC
@@ -395,9 +395,9 @@ Gnosis Safe supports contract upgrades for security patches:
 
 1. **[Key Management →](./key-management.md)** — Secure your signer keys (⏱️ 20 min)
 2. **[Security Practices →](./security-practices.md)** — Comprehensive security checklist (⏱️ 15 min)
-3. **[Deploy on Mainnet]()** — Move from testnet to production
+3. **[Deploy on Mainnet](/smartcontract/deploy)** — Move from testnet to production
 
 Or explore:
-- **[Treasury Management]()** — Best practices for DAO treasuries
+- **[Treasury Management](/security/key-management)** — Best practices for DAO treasuries
 - **[Incident Response →](./key-management.md#incident-response)** — Handle compromised keys
 - **[Validator Setup →](/xdcchain/developers/node_operators/validator-handbook)** — Secure validator operations

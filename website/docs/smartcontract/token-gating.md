@@ -1,6 +1,6 @@
 ---
-title: Token Gating Documentation — NFT and Token-Based Access Control on XDC
-description: Complete token gating guide for XDC — on-chain and off-chain verification, Discord integration, website gating, event ticketing, and security best practices.
+title: "Token Gating Documentation — NFT and Token-Based Access Control on XDC
+description: Complete token gating guide for XDC — on-chain and off-chain verification, Discord integration, website gating, event ticketing, and security best practices."
 ---
 
 Difficulty: Intermediate | Time: ~25 minutes | Tools: ethers.js, Discord API, Node.js

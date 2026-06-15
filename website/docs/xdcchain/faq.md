@@ -1,6 +1,6 @@
 ---
-title: Frequently Asked Questions
-description: Common questions about XDC Network — wallets, gas, deployment, tokens, nodes, bridging, and troubleshooting. Covers everything from beginner setup to advanced validator operations.
+title: "Frequently Asked Questions
+description: Common questions about XDC Network — wallets, gas, deployment, tokens, nodes, bridging, and troubleshooting. Covers everything from beginner setup to advanced validator operations."
 ---
 
 Difficulty: All Levels | Time: ~10 minutes reading

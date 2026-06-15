@@ -1,6 +1,6 @@
 ---
-title: XDC Node Helm Chart
-description: Production Helm chart for deploying XDC masternodes, standby nodes, and full nodes on Kubernetes with customizable values, upgrade procedures, and security defaults.
+title: "XDC Node Helm Chart
+description: Production Helm chart for deploying XDC masternodes, standby nodes, and full nodes on Kubernetes with customizable values, upgrade procedures, and security defaults."
 ---
 
 # XDC Node Helm Chart

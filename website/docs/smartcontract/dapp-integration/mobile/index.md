@@ -1,6 +1,6 @@
 ---
-title: Mobile Wallet Integration — iOS and Android on XDC
-description: Mobile wallet integration guide for XDC — WalletConnect, deep linking, Swift, Kotlin, React Native, and Flutter.
+title: "Mobile Wallet Integration — iOS and Android on XDC
+description: Mobile wallet integration guide for XDC — WalletConnect, deep linking, Swift, Kotlin, React Native, and Flutter."
 ---
 
 # Mobile Wallet Integration

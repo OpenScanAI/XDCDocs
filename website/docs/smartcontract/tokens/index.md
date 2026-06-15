@@ -1,6 +1,6 @@
 ---
-title: Token Standards on XDC
-description: Overview of XRC20, XRC721, and XRC1155 token standards on XDC Network. Comparison with Ethereum standards and quick-start guides.
+title: "Token Standards on XDC
+description: Overview of XRC20, XRC721, and XRC1155 token standards on XDC Network. Comparison with Ethereum standards and quick-start guides."
 ---
 
 # Token Standards on XDC

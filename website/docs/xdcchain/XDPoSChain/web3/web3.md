@@ -1,3 +1,7 @@
+---
+title: Module web3
+---
+
 # Module web3
 
 ## Method web3_clientVersion

@@ -1,6 +1,6 @@
 ---
-title: Environment Setup
-description: Set up your local development environment for XDC smart contracts — Node.js, Hardhat, Foundry, VS Code, MetaMask, and testnet XDC.
+title: "Environment Setup
+description: Set up your local development environment for XDC smart contracts — Node.js, Hardhat, Foundry, VS Code, MetaMask, and testnet XDC."
 ---
 
 import Tabs from '@theme/Tabs';

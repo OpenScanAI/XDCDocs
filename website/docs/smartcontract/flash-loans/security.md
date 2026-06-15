@@ -1,6 +1,6 @@
 ---
-title: Flash Loan Security — Best Practices and Risk Management on XDC
-description: Flash loan security guide for XDC — reentrancy protection, price manipulation, gas optimization, and testing.
+title: "Flash Loan Security — Best Practices and Risk Management on XDC
+description: Flash loan security guide for XDC — reentrancy protection, price manipulation, gas optimization, and testing."
 ---
 
 # Flash Loan Security

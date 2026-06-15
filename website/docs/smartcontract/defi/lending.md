@@ -1,6 +1,6 @@
 ---
-title: Lending Protocols — Collateral, Interest Rates, and Liquidation on XDC
-description: Lending protocol integration guide for XDC — collateral mechanics, interest rate models, and liquidation processes.
+title: "Lending Protocols — Collateral, Interest Rates, and Liquidation on XDC
+description: Lending protocol integration guide for XDC — collateral mechanics, interest rate models, and liquidation processes."
 ---
 
 # Lending Protocols

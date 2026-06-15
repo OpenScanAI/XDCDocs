@@ -1,6 +1,6 @@
 ---
-title: Enterprise Compliance and Regulatory Guide
-description: Compliance framework for enterprises building on XDC Network. GDPR, data residency, audit trails, legal entity verification, and regulatory considerations.
+title: "Enterprise Compliance and Regulatory Guide
+description: Compliance framework for enterprises building on XDC Network. GDPR, data residency, audit trails, legal entity verification, and regulatory considerations."
 ---
 
 # Enterprise Compliance Guide

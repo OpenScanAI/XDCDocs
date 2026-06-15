@@ -1,3 +1,7 @@
+---
+title: Best Practices
+---
+
 ## Best Practices
 
 ### Schema Design

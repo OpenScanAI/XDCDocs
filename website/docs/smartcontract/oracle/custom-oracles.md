@@ -1,6 +1,6 @@
 ---
-title: Custom Oracles — Build Your Own Oracle on XDC
-description: Custom oracle implementation guide for XDC — build self-hosted oracles for specific data needs.
+title: "Custom Oracles — Build Your Own Oracle on XDC
+description: Custom oracle implementation guide for XDC — build self-hosted oracles for specific data needs."
 ---
 
 # Custom Oracles

@@ -1,6 +1,6 @@
 ---
-title: Deploy and Verify with Hardhat
-description: Complete Hardhat guide for XDC — project setup, config, compile, deploy to Apothem Testnet, verify on XDCScan, and interact from the terminal. Copy-paste ready.
+title: "Deploy and Verify with Hardhat
+description: Complete Hardhat guide for XDC — project setup, config, compile, deploy to Apothem Testnet, verify on XDCScan, and interact from the terminal. Copy-paste ready."
 ---
 
 Difficulty: Beginner | Time: ~15 minutes | Tools: Node.js 18+, Hardhat, MetaMask

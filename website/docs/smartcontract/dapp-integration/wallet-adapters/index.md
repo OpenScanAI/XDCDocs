@@ -1,6 +1,6 @@
 ---
-title: Wallet Adapters — Multi-Wallet Support for dApps on XDC
-description: Wallet adapter guide for XDC — MetaMask, WalletConnect, Trust Wallet, XDCPay, Ledger, Coinbase Wallet integration.
+title: "Wallet Adapters — Multi-Wallet Support for dApps on XDC
+description: Wallet adapter guide for XDC — MetaMask, WalletConnect, Trust Wallet, XDCPay, Ledger, Coinbase Wallet integration."
 ---
 
 # Wallet Adapters

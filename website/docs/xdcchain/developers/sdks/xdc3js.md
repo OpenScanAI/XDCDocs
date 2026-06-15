@@ -1,6 +1,6 @@
 ---
-title: xdc3.js SDK Guide
-description: Complete guide to xdc3.js, the official XDC Network JavaScript SDK. Installation, providers, accounts, transactions, contract interactions, events, and framework integration with copy-pasteable code.
+title: "xdc3.js SDK Guide
+description: Complete guide to xdc3.js, the official XDC Network JavaScript SDK. Installation, providers, accounts, transactions, contract interactions, events, and framework integration with copy-pasteable code."
 ---
 
 **Difficulty:** Beginner | **Time:** ~25 minutes | **Tools:** Node.js `v18+`, npm

@@ -1,3 +1,7 @@
+---
+title: Gas Optimization Strategies for XDC Smart Contracts
+---
+
 # Gas Optimization Strategies for XDC Smart Contracts
 
 Gas optimization is a critical discipline for smart contract developers. While XDC Network offers significantly lower gas costs than Ethereum mainnet, optimizing gas usage remains essential for scalable, cost-efficient applications. This guide covers fundamental optimization patterns, advanced techniques, and XDC-specific considerations for writing gas-efficient smart contracts.

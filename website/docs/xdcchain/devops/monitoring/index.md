@@ -1,6 +1,6 @@
 ---
-title: Node Monitoring and Observability
-description: Prometheus, Grafana, and alerting setup for XDC nodes with metric definitions, dashboard templates, and incident response integration.
+title: "Node Monitoring and Observability
+description: Prometheus, Grafana, and alerting setup for XDC nodes with metric definitions, dashboard templates, and incident response integration."
 ---
 
 # Node Monitoring and Observability

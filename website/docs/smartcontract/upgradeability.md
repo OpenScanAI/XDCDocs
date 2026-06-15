@@ -1,6 +1,6 @@
 ---
-title: Upgrade Smart Contracts
-description: Implement upgradeable smart contracts on XDC using proxy patterns. Covers UUPS, Transparent Proxy, and best practices.
+title: "Upgrade Smart Contracts
+description: Implement upgradeable smart contracts on XDC using proxy patterns. Covers UUPS, Transparent Proxy, and best practices."
 ---
 
 Difficulty: Advanced | Time: ~30 minutes | Tools: OpenZeppelin, Hardhat/Foundry

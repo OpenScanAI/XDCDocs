@@ -1,3 +1,7 @@
+---
+title: Audit Preparation Guide
+---
+
 # Audit Preparation Guide
 
 This guide provides a comprehensive framework for preparing smart contracts for security audits on the XDC Network. Proper preparation ensures auditors can focus on finding vulnerabilities rather than deciphering code structure.

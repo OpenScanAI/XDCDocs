@@ -1,3 +1,7 @@
+---
+title: Faucet
+---
+
 # Faucet
 
 The XDC faucet provides free testnet XDC tokens for development and testing on the Apothem testnet.

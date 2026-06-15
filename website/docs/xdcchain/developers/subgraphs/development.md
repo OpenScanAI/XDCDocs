@@ -1,3 +1,7 @@
+---
+title: Development
+---
+
 ## Development Workflow
 
 ### Project Initialization

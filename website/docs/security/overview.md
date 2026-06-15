@@ -1,3 +1,7 @@
+---
+title: Security Overview
+---
+
 # Security Overview
 
 The XDC Network employs a multi-layered security model that addresses risks at the protocol, network, application, and operational levels. This section provides comprehensive guidance for developers, validators, enterprises, and security researchers participating in the XDC ecosystem.

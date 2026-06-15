@@ -1,3 +1,7 @@
+---
+title: XDC blockchain JSONRPC API
+---
+
 # XDC blockchain JSONRPC API
 
 Modules:

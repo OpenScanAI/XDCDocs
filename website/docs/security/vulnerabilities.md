@@ -1,3 +1,7 @@
+---
+title: Vulnerability Catalog
+---
+
 # Vulnerability Catalog
 
 This catalog documents common smart contract vulnerabilities specific to the XDC Network ecosystem. Each entry includes severity classification, XDC-specific risk factors, vulnerable code examples, secure implementations, and prevention strategies.

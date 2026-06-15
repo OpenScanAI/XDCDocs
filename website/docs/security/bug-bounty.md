@@ -1,3 +1,7 @@
+---
+title: Bug Bounty Program
+---
+
 # Bug Bounty Program
 
 XDC Network operates a responsible disclosure bug bounty program.

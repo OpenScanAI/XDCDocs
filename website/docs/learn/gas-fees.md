@@ -1,3 +1,7 @@
+---
+title: "Gas & Fees on XDC Network"
+---
+
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 

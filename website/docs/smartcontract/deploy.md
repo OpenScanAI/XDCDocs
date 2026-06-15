@@ -1,6 +1,6 @@
 ---
-title: Deploy Smart Contracts
-description: Deploy smart contracts to XDC Apothem Testnet using Remix, Hardhat, or Foundry. Complete guides with copy-paste configs.
+title: "Deploy Smart Contracts
+description: Deploy smart contracts to XDC Apothem Testnet using Remix, Hardhat, or Foundry. Complete guides with copy-paste configs."
 ---
 
 Difficulty: Beginner | Time: ~15 minutes | Tools: Remix / Hardhat / Foundry, MetaMask

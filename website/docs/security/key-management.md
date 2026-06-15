@@ -1,3 +1,7 @@
+---
+title: Key Management
+---
+
 # Key Management
 
 Secure key management is fundamental to the security of any blockchain application. This guide covers best practices for managing private keys, mnemonics, and cryptographic materials on the XDC Network.

@@ -1,6 +1,6 @@
 ---
-title: DEX Integration — AMM, Liquidity, and Swaps on XDC
-description: DEX integration guide for XDC — AMM mechanics, liquidity provision, swap integration, and price oracles.
+title: "DEX Integration — AMM, Liquidity, and Swaps on XDC
+description: DEX integration guide for XDC — AMM mechanics, liquidity provision, swap integration, and price oracles."
 ---
 
 # DEX Integration

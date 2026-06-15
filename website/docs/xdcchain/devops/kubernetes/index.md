@@ -1,6 +1,6 @@
 ---
-title: Deploy XDC Nodes on Kubernetes
-description: Production-ready Kubernetes deployment guide for XDC masternodes, standby nodes, and full nodes with StatefulSets, persistent storage, monitoring, and security best practices.
+title: "Deploy XDC Nodes on Kubernetes
+description: Production-ready Kubernetes deployment guide for XDC masternodes, standby nodes, and full nodes with StatefulSets, persistent storage, monitoring, and security best practices."
 ---
 
 # Deploy XDC Nodes on Kubernetes

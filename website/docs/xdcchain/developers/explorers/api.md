@@ -1,3 +1,7 @@
+---
+title: Example usage
+---
+
 ## API Documentation
 
 Both XDCScan and Apothem Explorer provide REST APIs for programmatic access to blockchain data. The API enables integration with wallets, dashboards, trading bots, and analytics platforms.

@@ -1,3 +1,7 @@
+---
+title: Smart Contract Security on XDC
+---
+
 # Smart Contract Security on XDC
 
 Security is not optional. This guide provides XDC-specific security guidance for smart contract developers, auditors, and enterprises deploying on the XDC Network.
