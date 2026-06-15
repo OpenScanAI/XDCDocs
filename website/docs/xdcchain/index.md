@@ -14,7 +14,7 @@ title: XDC Chain
 <p>What truly sets the XDC Network apart is its military-grade security, ensuring that all data exchanges and asset transfers are protected against potential threats. This level of security is crucial for industries where trust and confidentiality are paramount. By leveraging the XDC Network, businesses can streamline their operations, improve record-keeping accuracy, and facilitate more efficient and secure data exchanges. Whether it's in finance, supply chain management, or trade, the XDC Network provides a robust and reliable infrastructure that empowers businesses to thrive in the digital age.</p>
     </div>
     <div class="image">
-        <img src="img/xdc-net.png" alt="XDC Chain" loading="lazy" />
+        ![XDC Chain](img/xdc-net.png)
     </div>
 </div>
 

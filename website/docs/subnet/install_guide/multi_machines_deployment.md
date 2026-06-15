@@ -7,13 +7,13 @@ title: Multiple Machines Deployment
 To deploy a subnet with multiple machines, you need to follow the first two steps of [Deploy With Wizard UI](/subnet/install_guide/launch_subnet#deploy-with-wizard-ui), pull and run the `start.sh` script, access the Deployment Wizard in your browser, and follow these steps:
 
 1. Select "Custom Subnet" and click the button:
-   ![Custom Subnet](<../img/custom_subnet.png>)
+   ![Custom Subnet](../img/custom_subnet.png)
 
 2. Configure the subnet options as per your requirements and fill in the details:
-   ![Configureuration](<../img/configuration.png>)
+   ![Configureuration](../img/configuration.png)
 
 3. Click the `Submit` button. You should see a success message:
-   ![success message](<../img/success_message.png>)
+   ![success message](../img/success_message.png)
 
 4. Return to the Deployment Wizard page ,continue with [Deployment Wizard](/subnet/install_guide/launch_subnet#deploy-with-wizard-ui) step 2,click the `Start` button.
    ![click_start](../img/click_start.png)
@@ -35,5 +35,5 @@ To deploy a subnet with multiple machines, you need to follow the first two step
 
 8. Back in the Deployment Wizard, you can monitor the number of peers in the Status column on the left, or use the script `generated/scripts/check-peer.sh` to confirm if the multi-machine deployment was successful:
 
-   ![Status](<../img/status.png>)
+   ![Status](../img/status.png)
 
