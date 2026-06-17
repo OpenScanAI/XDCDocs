@@ -1,13 +1,57 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useThemeConfig } from '@docusaurus/theme-common';
-import { useColorMode } from '@docusaurus/theme-common';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useThemeConfig, useColorMode } from '@docusaurus/theme-common';
 import { usePluginData } from '@docusaurus/useGlobalData';
 import { useAllDocsData } from '@docusaurus/plugin-content-docs/client';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import { Menu, X, Bot, Search, Moon, Sun, Command, Clock, ArrowRight } from 'lucide-react';
 import * as lunr from 'lunr';
+import { useScrollProgress } from '@site/src/hooks/useCountUp';
+import { AIChatbot } from '@site/src/components/AIChatbot';
 import styles from './styles.module.css';
+
+const RECENT_SEARCHES_KEY = 'xdc-docs-recent-searches';
+const MAX_RECENTS = 5;
+
+function getRecentSearches(): string[] {
+  try {
+    return JSON.parse(localStorage.getItem(RECENT_SEARCHES_KEY) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function saveRecentSearch(query: string) {
+  try {
+    const q = query.trim();
+    if (!q) return;
+    const existing = getRecentSearches().filter(r => r !== q);
+    const updated = [q, ...existing].slice(0, MAX_RECENTS);
+    localStorage.setItem(RECENT_SEARCHES_KEY, JSON.stringify(updated));
+  } catch {
+    // ignore
+  }
+}
+
+/** Bold-highlight matched query terms in a string */
+function HighlightMatch({ text, query }: { text: string; query: string }) {
+  if (!query.trim()) return <>{text}</>;
+  const terms = query.trim().split(/\s+/).filter(Boolean);
+  const pattern = new RegExp(`(${terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+  const parts = text.split(pattern);
+  return (
+    <>
+      {parts.map((part, i) =>
+        pattern.test(part) ? (
+          <mark key={i} className={styles.searchHighlight}>{part}</mark>
+        ) : (
+          <React.Fragment key={i}>{part}</React.Fragment>
+        )
+      )}
+    </>
+  );
+}
 
 interface SearchDoc {
   title: string;
@@ -53,6 +97,8 @@ export default function Navbar() {
   const { siteConfig } = useDocusaurusContext();
   const pluginData = usePluginData('docusaurus-lunr-search') as { fileNames?: { searchDoc?: string; lunrIndex?: string } } | undefined;
   const allDocs = useAllDocsData();
+  const [aiOpen, setAiOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchDoc[]>([]);
@@ -61,7 +107,14 @@ export default function Navbar() {
   const [index, setIndex] = useState<lunr.Index | null>(null);
   const [loading, setLoading] = useState(true);
   const [isDevFallback, setIsDevFallback] = useState(false);
+  const [recentSearches, setRecentSearches] = useState<string[]>([]);
+  const [navHidden, setNavHidden] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
+  const [secondaryHidden, setSecondaryHidden] = useState(false);
+  const [secondaryVisible, setSecondaryVisible] = useState(true);
   const inputRef = useRef<HTMLInputElement>(null);
+  const lastScrollY = useRef(0);
+  const scrollProgress = useScrollProgress();
 
   const baseUrl = siteConfig?.baseUrl || '/';
   const searchDocFile = pluginData?.fileNames?.searchDoc;
@@ -202,14 +255,56 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const delta = y - lastScrollY.current;
+        if (y < 80) {
+          setNavHidden(false);
+          setNavVisible(true);
+          setSecondaryHidden(false);
+          setSecondaryVisible(true);
+        } else if (delta > 8) {
+          setNavHidden(true);
+          setNavVisible(false);
+          setSecondaryHidden(true);
+          setSecondaryVisible(false);
+        } else if (delta < -8) {
+          setNavHidden(false);
+          setNavVisible(true);
+          setSecondaryHidden(false);
+          setSecondaryVisible(true);
+        }
+        lastScrollY.current = y;
+        raf = 0;
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  useEffect(() => {
     if (searchOpen) {
       setTimeout(() => inputRef.current?.focus(), 50);
+      setRecentSearches(getRecentSearches());
     } else {
       setQuery('');
       setResults([]);
       setSelected(0);
     }
   }, [searchOpen]);
+
+  const handleResultClick = useCallback((url: string, title: string) => {
+    saveRecentSearch(title || url);
+    setRecentSearches(getRecentSearches());
+    setSearchOpen(false);
+  }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') {
@@ -235,12 +330,27 @@ export default function Navbar() {
     return map;
   }, [results]);
 
+  const navLinks = [
+    { to: '/learn', label: 'Learn' },
+    { to: '/xdcchain', label: 'XDC Chain' },
+    { to: '/subnet', label: 'XDC Subnet' },
+    { to: '/enterprise', label: 'Enterprise' },
+    { to: '/interoperability/', label: 'Interoperability' },
+    { to: '/api', label: 'API Reference' },
+    { to: '/smartcontract', label: 'Smart Contract Developments' },
+    { to: '/security', label: 'Security' },
+  ];
+
   return (
     <>
-      {/* Top Navbar */}
-      <nav className={`${styles.topNavbar} navbar`} aria-label="Main">
+      <AIChatbot open={aiOpen} onClose={() => setAiOpen(false)} />
+
+      <div className={styles.scrollProgress} aria-hidden="true">
+        <div className={styles.scrollProgressBar} style={{ transform: `scaleX(${scrollProgress})` }} />
+      </div>
+
+      <nav className={`${styles.topNavbar} navbar ${navHidden ? styles.topNavbarHidden : ''} ${navVisible ? styles.topNavbarVisible : ''}`} aria-label="Main">
         <div className={styles.topNavbarInner}>
-          {/* Logo */}
           <Link to="/" className={styles.logo}>
             <img
               src={useBaseUrl(colorMode === 'dark' ? navbar.logo?.srcDark : navbar.logo?.src)}
@@ -249,64 +359,60 @@ export default function Navbar() {
             />
           </Link>
 
-          {/* Right side: AI Chatbot, Search, Theme Toggle */}
           <div className={styles.topRight}>
-            {/* AI Chatbot Button (placeholder) */}
-            <button className={styles.aiButton} aria-label="AI Chatbot">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 8V4H8"/>
-                <rect width="16" height="12" x="4" y="8" rx="2"/>
-                <path d="M2 14h2"/>
-                <path d="M20 14h2"/>
-                <path d="M15 13v2"/>
-                <path d="M9 13v2"/>
-              </svg>
+            <button
+              className={styles.aiButton}
+              onClick={() => setAiOpen(true)}
+              aria-label="AI Chatbot"
+            >
+              <Bot className={styles.iconSize} />
             </button>
 
-            {/* Search */}
             <div className={styles.searchBox} onClick={() => setSearchOpen(true)}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="8"/>
-                <path d="m21 21-4.35-4.35"/>
-              </svg>
+              <Search className={styles.searchIcon} />
               <span>Search</span>
+              <kbd className={styles.searchShortcut}>
+                <Command className={styles.kbdIcon} />K
+              </kbd>
             </div>
 
-            {/* Theme Toggle — Direct icon only */}
             <button
               className={styles.themeToggle}
-              onClick={() => setColorMode(colorMode === 'dark' ? 'light' : 'dark')}
+              onClick={() => {
+                const html = document.documentElement;
+                html.classList.add('theme-transition');
+                setTimeout(() => html.classList.remove('theme-transition'), 300);
+                setColorMode(colorMode === 'dark' ? 'light' : 'dark');
+              }}
               aria-label="Toggle dark mode"
             >
               {colorMode === 'dark' ? (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="5" fill="currentColor" fillOpacity="0.2"/>
-                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
-                </svg>
+                <Sun className={styles.iconSize} />
               ) : (
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor" fillOpacity="0.1"/>
-                </svg>
+                <Moon className={styles.iconSize} />
               )}
+            </button>
+
+            <button
+              className={styles.mobileMenuButton}
+              onClick={() => setMobileMenuOpen(o => !o)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className={styles.iconSize} /> : <Menu className={styles.iconSize} />}
             </button>
           </div>
         </div>
       </nav>
 
-      {/* Secondary Navbar */}
-      <nav className={styles.secondaryNavbar}>
+      <nav
+        className={`${styles.secondaryNavbar} ${secondaryHidden ? styles.secondaryNavbarHidden : ''} ${secondaryVisible ? styles.secondaryNavbarVisible : ''}`}
+        aria-label="Sections"
+      >
         <div className={styles.secondaryNavbarInner}>
-          {[
-            { to: '/learn', label: 'Learn' },
-            { to: '/xdcchain', label: 'XDC Chain' },
-            { to: '/subnet', label: 'XDC Subnet' },
-            { to: '/enterprise', label: 'Enterprise' },
-            { to: '/api', label: 'API Reference' },
-            { to: '/smartcontract', label: 'Smart Contract Developments' },
-            { to: '/security', label: 'Security' },
-          ].map((item, index) => (
+          {navLinks.map((item) => (
             <Link
-              key={index}
+              key={item.to}
               to={item.to}
               className={styles.navLink}
               activeClassName={styles.navLinkActive}
@@ -317,15 +423,27 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Search Modal */}
+      {mobileMenuOpen && (
+        <div className={styles.mobileMenu}>
+          {navLinks.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className={styles.mobileNavLink}
+              activeClassName={styles.mobileNavLinkActive}
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      )}
+
       {searchOpen && (
         <div className={styles.searchModal} onClick={() => setSearchOpen(false)}>
           <div className={styles.searchModalContent} onClick={e => e.stopPropagation()}>
             <div className={styles.searchInputWrapper}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="8"/>
-                <path d="m21 21-4.35-4.35"/>
-              </svg>
+              <Search className={styles.searchInputIcon} />
               <input
                 ref={inputRef}
                 type="text"
@@ -335,16 +453,45 @@ export default function Navbar() {
                 onChange={e => setQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
                 autoFocus
+                aria-label="Search documentation"
               />
               <kbd className={styles.searchEsc}>Esc</kbd>
             </div>
             <div className={styles.searchResults}>
               {loading ? (
                 <p className={styles.searchPlaceholder}>Loading search index...</p>
-              ) : results.length === 0 ? (
-                <p className={styles.searchPlaceholder}>
-                  {query.trim() ? 'No results found' : isDevFallback ? 'Type to search titles (full search available in production build)' : 'Type to search...'}
-                </p>
+              ) : results.length === 0 && !query.trim() ? (
+                // Empty state: show recents if available
+                recentSearches.length > 0 ? (
+                  <div>
+                    <div className={styles.searchGroupTitle} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                      <Clock style={{ width: 11, height: 11 }} />
+                      Recent
+                    </div>
+                    {recentSearches.map((r, i) => (
+                      <button
+                        key={i}
+                        className={styles.recentItem}
+                        onClick={() => setQuery(r)}
+                      >
+                        <ArrowRight style={{ width: 12, height: 12, opacity: 0.5 }} />
+                        {r}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <p className={styles.searchPlaceholder}>
+                    {isDevFallback
+                      ? 'Type to search titles (full search available in production build)'
+                      : 'Type to search docs...'}
+                  </p>
+                )
+              ) : results.length === 0 && query.trim() ? (
+                <div className={styles.searchEmpty}>
+                  <Search style={{ width: 28, height: 28, opacity: 0.25, marginBottom: '0.75rem' }} />
+                  <p style={{ margin: 0, fontSize: '0.9rem' }}>No results for <strong>&ldquo;{query}&rdquo;</strong></p>
+                  <p style={{ margin: '0.35rem 0 0', fontSize: '0.8rem', opacity: 0.6 }}>Try different keywords or explore the sidebar.</p>
+                </div>
               ) : (
                 <div className={styles.searchResultsList}>
                   {Array.from(grouped.entries()).map(([section, items]) => (
@@ -353,16 +500,18 @@ export default function Navbar() {
                       {items.map((r, idx) => {
                         const globalIndex = results.indexOf(r);
                         const snippet = r.content
-                          ? r.content.slice(0, 120).replace(/\s+/g, ' ')
+                          ? r.content.slice(0, 110).replace(/\s+/g, ' ')
                           : '';
                         return (
                           <Link
                             key={idx}
                             to={r.url}
                             className={`${styles.searchResult} ${globalIndex === selected ? styles.searchResultSelected : ''}`}
-                            onClick={() => setSearchOpen(false)}
+                            onClick={() => handleResultClick(r.url, r.title)}
                           >
-                            <div className={styles.searchResultTitle}>{r.title || r.url}</div>
+                            <div className={styles.searchResultTitle}>
+                              <HighlightMatch text={r.title || r.url} query={query} />
+                            </div>
                             {snippet && (
                               <div className={styles.searchResultSnippet}>{snippet}...</div>
                             )}
