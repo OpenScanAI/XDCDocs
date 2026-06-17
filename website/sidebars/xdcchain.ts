@@ -1,0 +1,130 @@
+import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+
+const sidebars: SidebarsConfig = {
+  xdcchainSidebar: [
+    {
+      type: 'category',
+      label: 'XDC Chain',
+      link: {type: 'doc', id: 'index'},
+      collapsed: false,
+      items: [
+        {type: 'doc', id: 'xdpos', label: 'XDPoS Consensus'},
+        {type: 'doc', id: 'xdpos2', label: 'XDPoS 2.0'},
+        {type: 'doc', id: 'join-ecosystem/index', label: 'XDC Ecosystem'},
+        {
+          type: 'category',
+          label: 'Developers',
+          link: {type: 'doc', id: 'developers/onboarding'},
+          collapsed: false,
+          items: [
+            {type: 'doc', id: 'developers/onboarding', label: 'Developer Onboarding'},
+            {type: 'doc', id: 'developers/quick-guide', label: 'Quick Guide'},
+            {type: 'doc', id: 'developers/usdc-quickstart', label: 'USDC Quickstart'},
+            {type: 'link', href: 'https://xinfin.org/quick-tools-guide', label: 'Dev-Tools'},
+            {type: 'doc', id: 'developers/sdks/javascript', label: 'JavaScript SDK'},
+            {type: 'doc', id: 'developers/sdks/xdc3js', label: 'xdc3.js SDK'},
+            {
+              type: 'category',
+              label: 'RPC Endpoints',
+              link: {type: 'doc', id: 'developers/rpc'},
+              collapsed: false,
+              items: [
+                {type: 'doc', id: 'developers/rpc', label: 'RPC'},
+                {type: 'doc', id: 'developers/mainnetrpc', label: 'Mainnet RPC'},
+                {type: 'doc', id: 'developers/apothemrpc', label: 'Apothem Testnet RPC'},
+                {type: 'doc', id: 'developers/devnetrpc', label: 'Devnet RPC'},
+              ],
+            },
+            {type: 'link', href: 'https://faucet.apothem.network/', label: 'Faucet'},
+            {type: 'doc', id: 'evmtoxdc', label: 'Migrating from EVM to XDC'},
+            {type: 'doc', id: 'developers/wallet-configuration', label: 'Wallet Configuration'},
+            {type: 'doc', id: 'developers/ipfs', label: 'IPFS Integration'},
+            {type: 'doc', id: 'developers/explorers/index', label: 'Block Explorers'},
+            {type: 'doc', id: 'developers/subgraphs/index', label: 'Subgraphs'},
+            {type: 'doc', id: 'developers/getxdclisted', label: 'Get XDC Listed'},
+            {type: 'doc', id: 'developers/xdposchain_privatenet', label: 'XDC2.0 Private Network'},
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Node Operators',
+          link: {type: 'doc', id: 'developers/node_operators/validator-handbook'},
+          collapsed: false,
+          items: [
+            {type: 'doc', id: 'developers/node_operators/validator-handbook', label: 'Validator Handbook'},
+            {type: 'doc', id: 'developers/node_operators/node_architecture', label: 'Node Architecture'},
+            {type: 'doc', id: 'rewards', label: 'Rewards mechanism'},
+            {type: 'doc', id: 'developers/node_operators/masternode', label: 'How to Run a Masternode/Standby node'},
+            {type: 'doc', id: 'developers/node_operators/dockerimg', label: 'Docker Image'},
+            {type: 'doc', id: 'developers/node_operators/slashing', label: 'Slashing'},
+          ],
+        },
+        {
+          type: 'category',
+          label: 'DevOps',
+          collapsed: false,
+          items: [
+            {type: 'doc', id: 'devops/helm/index', label: 'Helm Charts'},
+            {type: 'doc', id: 'devops/backup/index', label: 'Backup and Recovery'},
+            {type: 'doc', id: 'devops/runbooks/index', label: 'Incident Response'},
+            {type: 'doc', id: 'devops/iac/index', label: 'Infrastructure as Code'},
+            {type: 'doc', id: 'devops/monitoring/index', label: 'Monitoring and Observability'},
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Governance',
+          link: {type: 'doc', id: 'governance/overview'},
+          collapsed: false,
+          items: [
+            {type: 'doc', id: 'governance/overview', label: 'Overview of XDCDAO'},
+            {type: 'link', href: 'https://www.xdc.dev/0xbeny/xdcdao-understanding-the-proposal-window-39f8', label: 'User Guide'},
+            {type: 'doc', id: 'governance/dao/index', label: 'DAO'},
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Community',
+          collapsed: false,
+          items: [
+            {type: 'doc', id: 'community/index', label: 'Community'},
+            {type: 'doc', id: 'community/dev-ecosystem', label: 'Dev Ecosystem Partners'},
+            {type: 'doc', id: 'community/events', label: 'Events'},
+            {type: 'doc', id: 'community/join-community', label: 'Join Community'},
+            {type: 'doc', id: 'community/community-bounty', label: 'Community Bounty'},
+            {type: 'doc', id: 'community/partners', label: 'Partners'},
+            {type: 'doc', id: 'community/contact', label: 'Contact Us'},
+          ],
+        },
+        {
+          type: 'category',
+          label: 'Legal',
+          collapsed: false,
+          items: [
+            {type: 'doc', id: 'legal/privacy-policy', label: 'Privacy Policy'},
+            {type: 'doc', id: 'legal/terms-of-use', label: 'Terms of Use'},
+          ],
+        },
+        {
+          type: 'category',
+          label: 'XDPoSChain JSON-RPC',
+          collapsed: false,
+          items: [
+            {type: 'doc', id: 'XDPoSChain/README', label: 'Overview'},
+            {type: 'doc', id: 'XDPoSChain/XDPoS/XDPoS', label: 'XDPoS'},
+            {type: 'doc', id: 'XDPoSChain/admin/admin', label: 'admin'},
+            {type: 'doc', id: 'XDPoSChain/debug/debug', label: 'debug'},
+            {type: 'doc', id: 'XDPoSChain/eth/eth', label: 'eth'},
+            {type: 'doc', id: 'XDPoSChain/miner/miner', label: 'miner'},
+            {type: 'doc', id: 'XDPoSChain/net/net', label: 'net'},
+            {type: 'doc', id: 'XDPoSChain/rpc/rpc', label: 'rpc'},
+            {type: 'doc', id: 'XDPoSChain/txpool/txpool', label: 'txpool'},
+            {type: 'doc', id: 'XDPoSChain/web3/web3', label: 'web3'},
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+export default sidebars;
