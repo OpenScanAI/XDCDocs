@@ -1,0 +1,15 @@
+# XDC Network Documentation - robots.txt
+# https://docs.xdc.network
+
+User-agent: *
+Allow: /
+
+# Disallow non-content directories
+Disallow: /assets/
+Disallow: /search/
+
+# Crawl-delay to be respectful
+Crawl-delay: 1
+
+# Sitemap reference
+Sitemap: https://docs.xdc.network/sitemap.xml
