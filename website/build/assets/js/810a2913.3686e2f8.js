@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkwebsite=globalThis.webpackChunkwebsite||[]).push([[3836],{11500(s){s.exports=JSON.parse('{"name":"docusaurus-plugin-content-docs","id":"xdcchain"}')}}]);

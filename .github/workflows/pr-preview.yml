@@ -20,24 +20,27 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
+          node-version: 18
+          cache: npm
+          cache-dependency-path: website/package-lock.json
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install mkdocs mkdocs-material mkdocs-video mkdocs-redirects
-
-      - name: Build MkDocs site
         if: github.event.action != 'closed'
-        run: mkdocs build
+        run: npm ci
+        working-directory: ./website
+
+      - name: Build Docusaurus site
+        if: github.event.action != 'closed'
+        run: npm run build
+        working-directory: ./website
 
       - name: Deploy PR Preview
         uses: rossjrw/pr-preview-action@v1
         with:
-          source-dir: ./site/
+          source-dir: ./website/build/
           preview-branch: gh-pages
           umbrella-dir: pr-preview
           action: auto
